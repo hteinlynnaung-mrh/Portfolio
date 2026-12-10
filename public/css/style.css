@@ -123,10 +123,6 @@ figure figcaption {
   background: url("../images/aqua-waves.webp") center / cover no-repeat fixed;
 }
 
-html:not([data-theme="dark"]) #colorlib-aside {
-  border: 1px solid var(--card-border-color);
-}
-
 html:not([data-theme="dark"]) :is(#colorlib-aside, .colorlib-footer footer) {
   background-image: linear-gradient(155deg, #e1f8fa, #c5eaf2);
 }
@@ -164,6 +160,8 @@ html:not([data-theme="dark"]) :is(
   position: fixed;
   z-index: 1001;
   background: var(--sidebar-bg);
+  border: 1px solid var(--card-border-color);
+  border-radius: 12px;
   -webkit-transition: 0.5s;
   -o-transition: 0.5s;
   transition: 0.5s;
