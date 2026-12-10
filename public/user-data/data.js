@@ -26,7 +26,8 @@ const allData = {
       { name: "PostgreSQL", icon: "devicon-postgresql-plain", color: "#336791" },
       { name: "MongoDB", icon: "devicon-mongodb-plain", color: "#47A248" },
       { name: "Docker", icon: "devicon-docker-plain", color: "#2496ED" },
-      { name: "JLPT-N2", icon: "fa-solid fa-language", color: "#FFD700" }
+      { name: "JLPT-N2", icon: "fa-solid fa-language", color: "#FFD700" },
+      { name: "CEFR-B2", icon: "fa-solid fa-language", color: "#555555" }
     ],
     experience: [
       {
@@ -124,7 +125,8 @@ const allData = {
       { name: "PostgreSQL", icon: "devicon-postgresql-plain", color: "#336791" },
       { name: "MongoDB", icon: "devicon-mongodb-plain", color: "#47A248" },
       { name: "Docker", icon: "devicon-docker-plain", color: "#2496ED" },
-      { name: "JLPT-N2", icon: "fa-solid fa-language", color: "#FFD700" }
+      { name: "JLPT-N2", icon: "fa-solid fa-language", color: "#FFD700" },
+      { name: "CEFR-B2", icon: "fa-solid fa-language", color: "#555555" }
     ],
     experience: [
       {

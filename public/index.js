@@ -118,7 +118,7 @@ function populateSkills(items, id) {
       symbol: "🛠️",
       names: ["Git&GitHub", "Docker"],
     },
-    { title: "skill_group_language", symbol: "🇯🇵", names: ["JLPT-N2"] },
+    { title: "skill_group_language", symbol: "🇯🇵", names: ["JLPT-N2", "CEFR-B2"] },
   ];
 
   const groupedSkills = categories
@@ -141,10 +141,10 @@ function populateSkills(items, id) {
             </h3>
             <div class="skill-chips">
               ${group.skills.map((item) => {
-                const isLanguage = item.name === "JLPT-N2";
+                const [label, level] = group.title === "skill_group_language" ? item.name.split("-") : [item.name];
                 return html`
                   <span
-                    class="skill-chip${isLanguage ? " skill-chip-language" : ""}"
+                    class="skill-chip${level ? " skill-chip-language" : ""}"
                     style="--skill-color: ${item.color}; --skill-foreground: ${
                       ["#F7DF1E", "#FFD700"].includes(item.color)
                         ? "#1d1d1d"
@@ -152,8 +152,8 @@ function populateSkills(items, id) {
                     }"
                   >
                     <i class="${item.icon} colored skill-icon" aria-hidden="true"></i>
-                    ${isLanguage
-                      ? html`<span>JLPT</span> <span class="skill-chip-level">N2</span>`
+                    ${level
+                      ? html`<span>${label}</span> <span class="skill-chip-level">${level}</span>`
                       : html`<span>${item.name}</span>`}
                   </span>
                 `;
