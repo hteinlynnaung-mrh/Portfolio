@@ -10,7 +10,7 @@
   --card-bg: linear-gradient(135deg, #e8f7f2, #dcf0ea);
   --card-bg-white: #f7fcfa;
   --border-color: #bcd9d0;
-  --card-border-color: var(--border-color);
+  --card-border-color: #afd8e1;
   --accent-color: var(--mint-accent);
   --timeline-line: #8fc4b4;
   --accent-interactive: #287762;
@@ -1258,7 +1258,7 @@ footer {
   gap: 1em;
   min-height: 72px;
   padding: 1em 1.15em;
-  border: 1px solid var(--border-color);
+  border: 1px solid #afd8e1;
   border-radius: 12px;
   color: var(--text-primary);
   background: rgba(231, 250, 253, 0.56);
