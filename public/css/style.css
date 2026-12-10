@@ -124,12 +124,8 @@ figure figcaption {
   background: var(--accent-interactive);
 }
 
-#colorlib-page,
 .generator-page {
   background-image: var(--mint-decoration);
-}
-
-.generator-page {
   background-color: var(--mint-bg);
   --accent-color: var(--mint-accent);
 }
@@ -142,6 +138,71 @@ figure figcaption {
   width: 100%;
   overflow: hidden;
   position: relative;
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse 48rem 34rem at top right, #d1ede7, transparent),
+    radial-gradient(ellipse 44rem 34rem at 90% 52%, #dbeff3, transparent),
+    radial-gradient(ellipse 40rem 32rem at 25% 100%, #d4eee2, transparent);
+}
+
+#colorlib-page::before,
+#colorlib-page::after,
+#colorlib-page > .container-wrap::before {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+/* Fade the grid toward the reading area while keeping it visible in the margins. */
+#colorlib-page > .container-wrap::before {
+  inset: 0;
+  background: radial-gradient(circle, rgba(35, 111, 92, 0.2) 0.8px, transparent 1.2px)
+    0 0 / 22px 22px;
+  mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.15) 37% 62%, #000);
+}
+
+/* The accent dots sit on the orbital paths around the upper corner. */
+#colorlib-page::before {
+  top: -12rem;
+  right: -12rem;
+  width: min(68rem, calc(100% + 9rem));
+  height: clamp(23rem, 48vw, 38rem);
+  transform: rotate(-24deg);
+  background:
+    radial-gradient(circle at 80% 28.3%, #438b79 0 3px, #effbf5 3.5px 5.5px, transparent 6.5px),
+    radial-gradient(circle at 30.1% 68.2%, #528f9a 0 2px, #e7fbfa 2.5px 4.5px, transparent 5.5px),
+    radial-gradient(circle at 41.7% 86%, #699b73 0 2px, #f4fbec 2.5px 4px, transparent 5px),
+    repeating-radial-gradient(ellipse closest-side,
+      transparent 0 13.8%, rgba(42, 125, 112, 0.32) 14% 14.4%, transparent 14.7% 20%),
+    radial-gradient(ellipse closest-side at 36% 58%, rgba(178, 223, 215, 0.8), transparent),
+    radial-gradient(ellipse closest-side at 67% 42%, rgba(162, 218, 225, 0.62), transparent);
+  mask-image: radial-gradient(ellipse closest-side, #000 74%, transparent);
+}
+
+#colorlib-page::after {
+  bottom: -11rem;
+  left: max(-15rem, calc(50% - 37rem));
+  width: min(59rem, calc(100% + 8rem));
+  height: 32rem;
+  transform: rotate(24deg);
+  background:
+    repeating-radial-gradient(ellipse closest-side,
+      transparent 0 12%, rgba(42, 125, 112, 0.24) 12.2% 12.6%, transparent 12.9% 19%),
+    radial-gradient(ellipse closest-side, rgba(171, 218, 197, 0.7), transparent);
+  mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent);
+}
+
+@media screen and (max-width: 768px) {
+  #colorlib-page::before {
+    top: -9rem;
+    right: -11rem;
+  }
+
+  #colorlib-page::after {
+    bottom: -14rem;
+    left: -12rem;
+  }
 }
 
 #colorlib-aside {
@@ -1993,6 +2054,12 @@ html[data-theme="dark"] .technology-skills-globe {
 
 html[data-theme="dark"] #colorlib-page {
   background-image: none;
+}
+
+html[data-theme="dark"] #colorlib-page::before,
+html[data-theme="dark"] #colorlib-page::after,
+html[data-theme="dark"] #colorlib-page > .container-wrap::before {
+  content: none;
 }
 
 html[data-theme="dark"] #colorlib-page,
