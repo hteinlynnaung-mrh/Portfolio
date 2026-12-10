@@ -134,7 +134,7 @@
               <div
                 id="technology-skills-globe"
                 class="technology-skills-globe"
-                aria-label="Interactive 3D technology skills globe"
+                aria-label="Interactive 3D Earth with orbiting technology skills"
               >
                 <div id="technology-skills-canvas"></div>
                 <div

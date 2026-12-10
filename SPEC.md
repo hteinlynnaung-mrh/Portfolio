@@ -75,7 +75,7 @@ portfolio-theme accepts light or dark. If absent, the browser uses prefers-color
 
 public/index.js groups data.js skills into programming, frameworks/libraries, databases, tools/technologies, and language categories. The category names are separate from the skill records.
 
-technology-skills-globe.js has its own technology list and creates a Three.js scene with a perspective camera, translucent Earth, atmosphere, hexagonal icon textures, links, particles, tooltip, hover, drag/touch interaction, resize handling, and theme response. The Earth texture uses NASA's [Blue Marble: Next Generation imagery](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/). If Three.js/WebGL initialization is unavailable, it renders styled text fallback chips. Reduced motion limits animation. Update both lists when visible skills change.
+technology-skills-globe.js has its own technology list and creates a Three.js scene with a perspective camera, translucent Earth, atmosphere, three inclined orbital paths, hexagonal skill icons, moving stars, tooltip, hover, drag/touch interaction, resize handling, and theme response. The Earth texture uses NASA's [Blue Marble: Next Generation imagery](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/). If Three.js/WebGL initialization is unavailable, it renders styled text fallback chips. Reduced motion limits animation. Update both lists when visible skills change.
 
 ## 5. Data contracts
 

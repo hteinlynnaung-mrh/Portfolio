@@ -22,6 +22,12 @@ const TECHNOLOGIES = [
   ["PostgreSQL", "devicon-postgresql-plain", "#4169e1"],
 ];
 
+const ORBITS = [
+  { radius: 2.24, tilt: 1.12, heading: -0.44, speed: 0.26, phase: 0.15, firstSkill: 0, dark: 0x69c9ff, light: 0x356caa },
+  { radius: 2.77, tilt: 0.88, heading: 0.36, speed: 0.19, phase: 0.45, firstSkill: 5, dark: 0xb598ff, light: 0x7957af },
+  { radius: 3.27, tilt: 1.16, heading: -0.13, speed: 0.14, phase: 0.5, firstSkill: 12, dark: 0x67e6e4, light: 0x27818a },
+];
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 class TechnologySkillsGlobe {
@@ -36,8 +42,8 @@ class TechnologySkillsGlobe {
     }
 
     this.nodes = [];
-    this.links = [];
-    this.particles = [];
+    this.orbits = [];
+    this.nodePosition = new THREE.Vector3();
     this.pointer = new THREE.Vector2();
     this.raycaster = new THREE.Raycaster();
     this.drag = { active: false, x: 0, y: 0 };
@@ -59,7 +65,6 @@ class TechnologySkillsGlobe {
     if (!window.THREE) return;
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-    this.camera.position.z = 10.5;
     try {
       this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch (error) {
@@ -71,12 +76,12 @@ class TechnologySkillsGlobe {
     this.host.appendChild(this.renderer.domElement);
 
     this.globeWorld = new THREE.Group();
-    this.nodeWorld = new THREE.Group();
-    this.scene.add(this.globeWorld, this.nodeWorld);
+    this.scene.add(this.globeWorld);
     this.addGlobe();
     this.addStars();
     this.addTwinkleStars();
     this.addShootingStars();
+    this.addOrbits();
     this.themeObserver = new MutationObserver(this.refreshTheme);
     this.themeObserver.observe(document.documentElement, {
       attributes: true,
@@ -84,8 +89,6 @@ class TechnologySkillsGlobe {
     });
     await document.fonts.ready;
     await this.addNodes();
-    this.addLinks();
-    this.addParticles();
     this.applyThemeToScene();
     this.bindEvents();
     this.resize();
@@ -154,20 +157,17 @@ class TechnologySkillsGlobe {
         material.needsUpdate = true;
       });
     });
-    this.links.forEach((link, index) => {
-      link.line.material.color.set(
-        light ? (index % 2 ? 0x3977b8 : 0x177da8) : index % 2 ? 0x5d86ff : 0x35dcff
-      );
-      link.line.material.opacity = light ? 0.5 : 0.42;
-      link.line.material.blending = blending;
-      link.line.material.needsUpdate = true;
-    });
-    this.particles.forEach((item, index) => {
-      item.particle.material.color.set(
-        light ? (index % 2 ? 0x6b43bd : 0x087ca7) : index % 2 ? 0xa479ff : 0x3fe8ff
-      );
-      item.particle.material.blending = blending;
-      item.particle.material.needsUpdate = true;
+    this.orbits.forEach((orbit) => {
+      const color = light ? orbit.light : orbit.dark;
+      orbit.paths.forEach((path, index) => {
+        path.material.color.set(color);
+        path.material.opacity = index === 0 ? 0.45 : 0.24;
+        path.material.blending = blending;
+      });
+      orbit.sparks.forEach((spark) => {
+        spark.material.color.set(color);
+        spark.material.blending = blending;
+      });
     });
   }
 
@@ -180,7 +180,7 @@ class TechnologySkillsGlobe {
     }
     this.applyThemeToScene();
     this.nodes.forEach((node) => {
-      if (!node.mesh || !node.icon) return;
+      if (!node.mesh) return;
       const previousMap = node.mesh.material.map;
       node.mesh.material.map = this.tileTexture(node.name, node.icon, node.color);
       node.mesh.material.needsUpdate = true;
@@ -334,39 +334,30 @@ class TechnologySkillsGlobe {
       const content = style.content.replace(/["']/g, "");
       const family = style.fontFamily || "Arial";
       element.remove();
-      if (content && content !== "none") return { content, family };
+      if (!content || content === "none") continue;
+      const fonts = await document.fonts.load(`112px ${family}`, content).catch(() => []);
+      if (fonts.length) return { content, family };
     }
     return null;
   }
 
   async addNodes() {
-    const radius = 2.6;
-    TECHNOLOGIES.forEach((technology, index) => {
-      const y = 1 - (index / (TECHNOLOGIES.length - 1)) * 2;
-      const ring = Math.sqrt(1 - y * y);
-      const angle = Math.PI * (3 - Math.sqrt(5)) * index;
-      const base = new THREE.Vector3(
-        Math.cos(angle) * ring * radius,
-        y * radius,
-        Math.sin(angle) * ring * radius
-      );
-      this.createNode(technology, base, index);
+    this.orbits.forEach((orbit) => {
+      orbit.technologies.forEach((technology, index) => {
+        const phase = orbit.phase + index * orbit.spacing;
+        this.createNode(technology, orbit, phase);
+      });
     });
     await Promise.all(this.nodes.map((node) => node.ready));
   }
 
-  createNode(technology, base, index) {
+  createNode(technology, orbit, phase) {
     const [name, iconClass, color] = technology;
     const group = new THREE.Group();
     const node = {
       group,
-      base,
-      axis: new THREE.Vector3(0.25 + index % 3, 1, 0.4 + (index % 4) * 0.35).normalize(),
-      speed: 0.035 + (index % 5) * 0.008,
-      direction: index % 2 ? -1 : 1,
-      phase: index * 0.83,
-      pulseSpeed: 1.55 + (index % 6) * 0.18,
-      pulseAmount: 0.065 + (index % 4) * 0.012,
+      orbit,
+      phase,
       color,
       name,
       icon: null,
@@ -385,11 +376,10 @@ class TechnologySkillsGlobe {
           color: 0xffffff,
         })
       );
-      mesh.scale.set(0.55, 0.55, 1);
       mesh.userData.node = node;
       node.mesh = mesh;
       group.add(mesh);
-      this.nodeWorld.add(group);
+      orbit.plane.add(group);
     });
     this.nodes.push(node);
   }
@@ -475,8 +465,9 @@ class TechnologySkillsGlobe {
       context.textAlign = "center";
       context.textBaseline = "middle";
       context.fillText("JLPT-N2", center, 128);
-    } else if (icon) {
-      context.font = `112px ${icon.family}`;
+    } else {
+      const label = icon?.content ?? name.slice(0, 3).toUpperCase();
+      context.font = icon ? `112px ${icon.family}` : "700 50px sans-serif";
       const neutralBrand = ["GitHub", "Next.js", "Express.js"].includes(name);
       context.fillStyle = neutralBrand ? (light ? "#10213a" : "#ffffff") : color;
       context.textAlign = "center";
@@ -485,8 +476,8 @@ class TechnologySkillsGlobe {
       context.shadowBlur = 14;
       context.strokeStyle = light ? "rgba(255, 255, 255, .7)" : "rgba(0, 0, 0, .55)";
       context.lineWidth = 2;
-      context.strokeText(icon.content, center, 128);
-      context.fillText(icon.content, center, 128);
+      context.strokeText(label, center, 128);
+      context.fillText(label, center, 128);
     }
     context.shadowBlur = 0;
     const texture = new THREE.CanvasTexture(canvas);
@@ -496,47 +487,43 @@ class TechnologySkillsGlobe {
     return texture;
   }
 
-  addLinks() {
-    const used = new Set();
-    this.nodes.forEach((node, index) => {
-      this.nodes
-        .map((candidate, candidateIndex) => ({
-          candidate,
-          candidateIndex,
-          distance: node.base.distanceTo(candidate.base),
-        }))
-        .filter(({ candidateIndex }) => candidateIndex !== index)
-        .sort((a, b) => a.distance - b.distance)
-        .slice(0, 2)
-        .forEach(({ candidate, candidateIndex }) => {
-          const key = [index, candidateIndex].sort().join(":");
-          if (used.has(key)) return;
-          used.add(key);
-          const geometry = new THREE.BufferGeometry();
-          geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
-          const line = new THREE.Line(
-            geometry,
-            new THREE.LineBasicMaterial({
-              color: index % 2 ? 0x5d86ff : 0x35dcff,
-              transparent: true,
-              opacity: 0.42,
-              blending: THREE.AdditiveBlending,
-            })
-          );
-          this.nodeWorld.add(line);
-          this.links.push({ line, from: node, to: candidate });
-        });
-    });
-  }
-
-  addParticles() {
-    this.links.filter((_, index) => index % 2 === 0).forEach((link, index) => {
-      const particle = new THREE.Mesh(
-        new THREE.SphereGeometry(0.045, 8, 8),
-        new THREE.MeshBasicMaterial({ color: index % 2 ? 0xa479ff : 0x3fe8ff, blending: THREE.AdditiveBlending })
-      );
-      this.nodeWorld.add(particle);
-      this.particles.push({ particle, link, offset: index * 0.19 });
+  addOrbits() {
+    const texture = this.twinkleTexture();
+    this.orbits = ORBITS.map((orbit, index) => {
+      const technologies = TECHNOLOGIES.slice(orbit.firstSkill, ORBITS[index + 1]?.firstSkill);
+      const spacing = 2 * Math.PI / Math.max(1, technologies.length);
+      const plane = new THREE.Group();
+      plane.rotation.set(orbit.tilt, 0, orbit.heading, "ZXY");
+      const paths = [0, Math.PI].map((startAngle) => {
+        const segments = 64;
+        const positions = new Float32Array((segments + 1) * 3);
+        for (let vertex = 0; vertex <= segments; vertex += 1) {
+          const angle = startAngle + vertex * Math.PI / segments;
+          positions[vertex * 3] = Math.cos(angle) * orbit.radius;
+          positions[vertex * 3 + 1] = Math.sin(angle) * orbit.radius;
+        }
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        const path = new THREE.Line(geometry, new THREE.LineBasicMaterial({
+          transparent: true,
+          depthWrite: false,
+        }));
+        // The rear half of the orbit shows through the Earth.
+        path.renderOrder = startAngle === 0 ? 0 : -0.5;
+        return path;
+      });
+      const sparks = [1.5, technologies.length - 1.5].map((slot) => {
+        const spark = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: texture,
+          transparent: true,
+          depthWrite: false,
+        }));
+        spark.userData.phase = orbit.phase + slot * spacing;
+        return spark;
+      });
+      plane.add(...paths, ...sparks);
+      this.scene.add(plane);
+      return { ...orbit, plane, paths, sparks, technologies, spacing };
     });
   }
 
@@ -619,16 +606,6 @@ class TechnologySkillsGlobe {
     this.tooltip.style.top = `${Math.max(8, Math.min(88, top))}%`;
   }
 
-  clampNodeToViewport(position) {
-    const margin = 0.34;
-    const distance = Math.max(0.1, this.camera.position.z - position.z);
-    const halfHeight = Math.tan(THREE.MathUtils.degToRad(this.camera.fov * 0.5)) * distance;
-    const halfWidth = halfHeight * this.camera.aspect;
-    position.x = THREE.MathUtils.clamp(position.x, -Math.max(0.1, halfWidth - margin), Math.max(0.1, halfWidth - margin));
-    position.y = THREE.MathUtils.clamp(position.y, -Math.max(0.1, halfHeight - margin), Math.max(0.1, halfHeight - margin));
-    return position;
-  }
-
   visibilityChange() {
     this.hidden = document.hidden;
     if (!this.hidden) {
@@ -653,6 +630,10 @@ class TechnologySkillsGlobe {
     const height = this.host.clientHeight;
     if (!width || !height) return;
     this.camera.aspect = width / height;
+    // Fit the outer orbit without moving individual icons off their paths.
+    const halfWidth = Math.tan(THREE.MathUtils.degToRad(this.camera.fov * 0.5)) * this.camera.aspect;
+    const framedRadius = ORBITS[ORBITS.length - 1].radius + 0.52;
+    this.camera.position.z = Math.max(11.6, framedRadius / halfWidth);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height, false);
   }
@@ -661,9 +642,9 @@ class TechnologySkillsGlobe {
     if (this.hidden) return;
     this.frame = requestAnimationFrame(() => this.animate());
     const delta = Math.min(this.clock.getDelta(), 0.05);
-    this.elapsed += delta;
-    const time = this.elapsed;
     const staticMode = reduceMotion.matches;
+    if (!staticMode) this.elapsed += delta;
+    const time = this.elapsed;
     if (!staticMode && !this.drag.active) this.velocity.y += 0.000015;
     this.velocity.x *= 0.94;
     this.velocity.y *= 0.985;
@@ -673,46 +654,24 @@ class TechnologySkillsGlobe {
 
     this.nodes.forEach((node) => {
       if (!node.mesh) return;
-      const angle = staticMode ? 0 : time * node.speed * node.direction + node.phase;
-      const position = node.base.clone().applyAxisAngle(node.axis, angle * 0.9);
-      if (!staticMode && node.name !== "JLPT N2") {
-        position.addScaledVector(
-          node.axis,
-          Math.sin(time * node.pulseSpeed + node.phase) * 0.045
-        );
-      }
-      this.clampNodeToViewport(position);
-      node.group.position.copy(position);
-      const distance = this.camera.position.distanceTo(position);
-      const depth = THREE.MathUtils.clamp((this.camera.position.z - distance) / 5.5, 0, 1);
-      const staticBadge = node.name === "JLPT N2";
-      const pulse = staticMode || staticBadge
-        ? 1
-        : 1 + Math.sin(time * node.pulseSpeed + node.phase) * node.pulseAmount;
-      const twinkle = staticMode || staticBadge
-        ? 1
-        : 0.9 + (Math.sin(time * (node.pulseSpeed * 1.35) + node.phase * 1.7) + 1) * 0.05;
+      const { radius, speed } = node.orbit;
+      const angle = time * speed + node.phase;
+      node.group.position.set(radius * Math.cos(angle), radius * Math.sin(angle), 0);
+      const depth = 0.5 + node.group.getWorldPosition(this.nodePosition).z / (2 * radius);
       const selected = node === this.hoveredNode;
-      node.mesh.scale.setScalar((0.58 + depth * 0.18) * pulse * (selected ? 1.18 : 1));
-      node.mesh.material.opacity = Math.min(
-        1,
-        (0.58 + depth * 0.42) * twinkle + (selected ? 0.12 : 0)
-      );
-      node.mesh.material.color.set(0xffffff);
+      node.mesh.scale.setScalar((0.38 + depth * 0.14) * (selected ? 1.18 : 1));
+      node.mesh.material.opacity = Math.min(1, 0.72 + depth * 0.28 + (selected ? 0.12 : 0));
       if (selected) this.positionTooltip(node);
     });
 
-    this.links.forEach((link) => {
-      const from = link.from.group.position;
-      const to = link.to.group.position;
-      const positions = link.line.geometry.attributes.position.array;
-      positions[0] = from.x; positions[1] = from.y; positions[2] = from.z;
-      positions[3] = to.x; positions[4] = to.y; positions[5] = to.z;
-      link.line.geometry.attributes.position.needsUpdate = true;
-    });
-    this.particles.forEach((item) => {
-      const progress = staticMode ? 0.5 : (time * 0.13 + item.offset) % 1;
-      item.particle.position.lerpVectors(item.link.from.group.position, item.link.to.group.position, progress);
+    this.orbits.forEach(({ radius, speed, sparks }) => {
+      sparks.forEach((spark) => {
+        const angle = time * speed + spark.userData.phase;
+        spark.position.set(radius * Math.cos(angle), radius * Math.sin(angle), 0);
+        const twinkle = 0.5 + 0.5 * Math.sin(time * 3 + spark.userData.phase);
+        spark.scale.setScalar(0.16 + twinkle * 0.06);
+        spark.material.opacity = 0.58 + twinkle * 0.38;
+      });
     });
     this.stars.rotation.y += staticMode ? 0 : 0.0001;
     this.twinkleStars?.forEach((star) => {
