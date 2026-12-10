@@ -93,30 +93,20 @@ class TechnologySkillsGlobe {
   }
 
   addGlobe() {
-    const core = new THREE.Mesh(
-      new THREE.SphereGeometry(1.85, 36, 24),
+    const earth = new THREE.Mesh(
+      new THREE.SphereGeometry(1.9, 64, 48),
       new THREE.MeshBasicMaterial({
-        color: 0x173b76,
         transparent: true,
-        opacity: 0.18,
-        blending: THREE.AdditiveBlending,
         depthWrite: false,
       })
     );
-    this.globeWorld.add(core);
-
-    const grid = new THREE.Mesh(
-      new THREE.SphereGeometry(1.9, 18, 12),
-      new THREE.MeshBasicMaterial({
-        color: 0x4a9dff,
-        transparent: true,
-        opacity: 0.42,
-        wireframe: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      })
-    );
-    this.globeWorld.add(grid);
+    earth.visible = false;
+    const textureUrl = new URL("../images/earth-blue-marble.webp", import.meta.url);
+    earth.material.map = new THREE.TextureLoader().load(textureUrl.href, () => {
+      earth.visible = true;
+    });
+    this.globeWorld.rotation.set(0.25, -1.95, 0);
+    this.globeWorld.add(earth);
 
     const atmosphere = new THREE.Sprite(
       new THREE.SpriteMaterial({
@@ -129,25 +119,18 @@ class TechnologySkillsGlobe {
       })
     );
     atmosphere.scale.set(5.9, 5.9, 1);
+    atmosphere.renderOrder = -1;
     this.scene.add(atmosphere);
-    this.globeCore = core;
-    this.globeGrid = grid;
+    this.earth = earth;
     this.atmosphere = atmosphere;
     this.applyThemeToScene();
   }
 
   applyThemeToScene() {
     const light = document.documentElement.dataset.theme === "light";
-    if (!this.globeCore || !this.globeGrid || !this.atmosphere) return;
+    if (!this.earth || !this.atmosphere) return;
     const blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
-    this.globeCore.material.color.set(light ? 0xf5f7fb : 0x173b76);
-    this.globeCore.material.opacity = light ? 0.95 : 0.18;
-    this.globeCore.material.blending = blending;
-    this.globeCore.material.needsUpdate = true;
-    this.globeGrid.material.color.set(light ? 0x425b7a : 0x4a9dff);
-    this.globeGrid.material.opacity = light ? 0.68 : 0.42;
-    this.globeGrid.material.blending = blending;
-    this.globeGrid.material.needsUpdate = true;
+    this.earth.material.opacity = light ? 0.54 : 0.68;
     this.atmosphere.material.color.set(light ? 0xc7d2df : 0x3478ff);
     this.atmosphere.material.opacity = light ? 0.18 : 0.2;
     this.atmosphere.material.blending = blending;
@@ -558,7 +541,8 @@ class TechnologySkillsGlobe {
   }
 
   bindEvents() {
-    window.addEventListener("resize", this.resize);
+    this.resizeObserver = new ResizeObserver(this.resize);
+    this.resizeObserver.observe(this.host);
     document.addEventListener("visibilitychange", this.visibilityChange);
     this.host.addEventListener("pointermove", this.pointerMove);
     this.host.addEventListener("pointerdown", this.pointerDown);
@@ -683,8 +667,7 @@ class TechnologySkillsGlobe {
     if (!staticMode && !this.drag.active) this.velocity.y += 0.000015;
     this.velocity.x *= 0.94;
     this.velocity.y *= 0.985;
-    // Keep the globe's rotation independent from the icon layer. Dragging
-    // rotates only the sphere, while each icon moves on its own local path.
+    // Dragging rotates the Earth independently of the orbiting icons.
     this.globeWorld.rotation.x += this.velocity.x;
     this.globeWorld.rotation.y += this.velocity.y;
 
@@ -763,7 +746,7 @@ class TechnologySkillsGlobe {
 
   destroy() {
     cancelAnimationFrame(this.frame);
-    window.removeEventListener("resize", this.resize);
+    this.resizeObserver?.disconnect();
     document.removeEventListener("visibilitychange", this.visibilityChange);
     this.host.removeEventListener("pointermove", this.pointerMove);
     this.host.removeEventListener("pointerdown", this.pointerDown);
