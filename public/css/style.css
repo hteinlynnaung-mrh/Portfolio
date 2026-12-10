@@ -3,13 +3,7 @@
   --mint-accent: #236f5c;
   --bg-primary: var(--mint-bg);
   --bg-secondary: #dcf0ea;
-  --mint-decoration:
-    radial-gradient(circle at top right,
-      transparent 7rem, rgba(44, 126, 105, 0.14) 7rem, rgba(44, 126, 105, 0.14) calc(7rem + 1px),
-      transparent calc(7rem + 1px) 11rem, rgba(44, 126, 105, 0.12) 11rem,
-      rgba(44, 126, 105, 0.12) calc(11rem + 1px), transparent calc(11rem + 1px)),
-    radial-gradient(ellipse 42rem 35rem at top right, #ccebe1, transparent),
-    radial-gradient(ellipse 34rem 30rem at bottom left, #d3eee4, transparent);
+  --mint-decoration: linear-gradient(225deg, #d1ebdf, transparent clamp(19rem, 52vw, 44rem));
   --text-primary: #142a29;
   --text-secondary: #385952;
   --text-muted: #516e68;
