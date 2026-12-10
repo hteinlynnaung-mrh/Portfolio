@@ -1,180 +1,155 @@
 # Technical Specification
 
-## 1. Scope and status
+## 1. Runtime architecture
 
-This document describes the implementation in the repository: a portfolio with two independent render paths.
+The portfolio has two web runtimes. The Next.js App Router is the primary runtime for npm, Vercel, and Docker. Laravel serves independent Blade templates for the same page URLs. Shared browser code, content, and assets live in `public/`.
 
-1. Next.js 16 App Router is the primary npm, Vercel, and Docker runtime.
-2. Laravel 13 with Blade is a parallel PHP runtime.
+### 1.1 Next.js
 
-Both expose the same three page URLs and reuse public assets. They are not one request pipeline. Portfolio content is browser-side and static; Laravel supplies routing and default framework infrastructure, not a portfolio backend.
+- [`app/layout.tsx`](app/layout.tsx) defines metadata, global CSS, the shared stylesheets, Google Fonts, Font Awesome, Devicon, and the Three.js r128 script.
+- [`app/page.tsx`](app/page.tsx) renders the portfolio shell, profile cards, navigation, and theme and language controls. Browser modules populate the content placeholders.
+- [`components/ScrollSpy.tsx`](components/ScrollSpy.tsx) updates the active section and its `aria-current` state, including Contact at the bottom of the page. [`components/ScrollReveal.tsx`](components/ScrollReveal.tsx) observes elements with `.animate-box` and reveals content inserted by browser modules.
+- [`app/admin/page.tsx`](app/admin/page.tsx) contains a static dashboard prototype. [`app/json-generator/page.tsx`](app/json-generator/page.tsx) contains the React draft form.
+- `next build` prerenders the three pages. `next.config.ts` disables the Next.js `X-Powered-By` header.
 
-## 2. Runtime architecture
+### 1.2 Laravel and Blade
 
-### 2.1 Next.js
+- [`routes/web.php`](routes/web.php) maps requests to [`PortfolioController`](app/Http/Controllers/PortfolioController.php). The controller returns the `home`, `admin`, and `json-generator` views in [`resources/views/`](resources/views/).
+- `public/index.php` is the Laravel front controller. `api/index.php` delegates to it for PHP hosting. `public/.htaccess` rewrites Apache requests for non-file paths to the front controller.
+- Blade loads the shared portfolio assets and local jQuery and Waypoints scripts. The home and generator views load Bootstrap 3.3.5 CSS. The Blade dashboard loads Bootstrap 5.3.8 from a CDN.
+- `vite.config.js` and the files in `resources/js/` and `resources/css/` are Laravel scaffolding. The live pages load assets from `public/`, and the npm scripts build Next.js.
 
-    HTTP request -> Next.js App Router -> app/layout.tsx
-      -> app/page.tsx, app/admin/page.tsx, or app/json-generator/page.tsx
-      -> public CSS/JS -> localized rendering and external reads
+### 1.3 Shared browser modules
 
-- app/layout.tsx defines metadata, global CSS, Google Fonts, Font Awesome, Devicon, animation CSS, and the Three.js CDN script.
-- app/page.tsx defines the portfolio shell, navigation, sections, theme controls, language controls, and external script loading.
-- components/ScrollSpy.tsx tracks the active section.
-- components/ScrollReveal.tsx applies viewport-based animation classes.
-- app/admin/page.tsx is a static dashboard prototype with hard-coded sample statistics.
-- app/json-generator/page.tsx is a client-side React form that generates JSON in component state and can copy it to the clipboard.
-- next.config.ts disables the X-Powered-By response header.
+| Module | Responsibility |
+| --- | --- |
+| `public/index.js` | Imports bilingual data, renders content with Lit HTML, and fetches repository, blog, and title data |
+| `public/js/i18n.js` | Stores the language and translates elements marked with `data-i18n` |
+| `public/js/theme.js` | Applies the theme and updates the controls and accessible labels |
+| `public/js/main.js` | Handles sidebar height, the offcanvas menu, section-link scrolling, and the legacy accordion |
+| `public/js/profile-card.js` | Fills the Blade LinkedIn and GitHub placeholders |
+| `public/js/technology-skills-globe.js` | Builds the Earth scene, handles pointer interactions, and renders fallback chips when initialization fails |
 
-The Next build statically prerenders /, /admin, and /json-generator.
+## 2. Routes and pages
 
-### 2.2 Laravel
+| Path | Next.js | Laravel | Purpose |
+| --- | --- | --- | --- |
+| `/` | `app/page.tsx` | `PortfolioController@home` | Portfolio |
+| `/admin` | `app/admin/page.tsx` | `PortfolioController@admin` | Public dashboard with hard-coded statistics and placeholder actions |
+| `/json-generator` | `app/json-generator/page.tsx` | `PortfolioController@jsonGenerator` | Client-side JSON draft generator |
 
-    HTTP request -> routes/web.php -> PortfolioController
-      -> resources/views/*.blade.php -> public CSS/JS
+The portfolio application routes are public and read-only. Laravel also registers `GET /up` through `bootstrap/app.php` and framework storage routes when serving the local disk is enabled. With the checked-in local disk configuration, the route list includes `GET` and `PUT` handlers for signed requests to `/storage/{path}`. Those handlers belong to Laravel's filesystem layer. The portfolio renderer reads content from browser assets and public services.
 
-PortfolioController only returns home, admin, and json-generator views. resources/views/home.blade.php is a separate shell, not generated from the Next components. api/index.php includes the Laravel public front controller for PHP-compatible hosting.
+## 3. User interface and interaction
 
-### 2.3 Browser modules
+### 3.1 Page structure and navigation
 
-- public/index.js imports portfolio data, renders bio/skills/timelines/contact/footer content with Lit HTML, and fetches external content.
-- public/js/i18n.js stores the language, translates data-i18n elements, updates document.documentElement.lang to en or ja, and dispatches languagechange.
-- public/js/theme.js manages portfolio-theme, system fallback, theme controls, and translated labels.
-- public/js/main.js provides legacy jQuery/Waypoints navigation, mobile menu, animation, and accordion behavior. Both portfolio shells load it.
-- public/js/profile-card.js supports profile-card behavior.
-- public/js/technology-skills-globe.js owns the Three.js globe, pointer interaction, tooltip, theme updates, resize/visibility handling, and fallback renderer.
+Both home pages contain About, Skills, LinkedIn and GitHub profiles, Work Experience, Education, Top Repositories, Latest Blogs, Contact, and footer links. The navigation associates `data-nav-section` links with `data-section` sections. Both shells use the offcanvas menu in `main.js` at smaller widths. The Next.js shell also provides section anchors, with React handling active-section tracking and scroll reveal. The shared jQuery startup installs the menu and section-link scrolling and leaves its Waypoints-based highlighting and reveal helpers dormant.
 
-### 2.4 Build pipeline
+The Next.js profile cards link directly to the profiles. Blade builds its profile cards at page load and uses GitHub's public API for the GitHub avatar and counts. The footer places the four link cards directly in a responsive navigation grid inside the outer footer. Repository and Contact cards share their hover lift, transition, and shadow. Contact cards provide keyboard focus feedback and suppress the lift when reduced motion is requested.
 
-package.json contains only dev, build, and start commands for Next.js. The Laravel Vite scaffold remains in the repository but is not used by the current npm build. The portfolio loads browser modules directly from public/.
+### 3.2 Theme and language
 
-## 3. Routes and pages
+- The home shells initialize `data-theme` from `portfolio-theme` or the browser's color-scheme preference. The theme module updates the icon, label, `aria-label`, and `aria-pressed` when the theme changes.
+- The light theme uses `public/images/aqua-waves.webp` with a 60% `--background-wash`, which leaves the photo at roughly 40% visibility. The sidebar, content cards, Earth container, and footer use coordinated aqua fills. `--card-border-color` controls the matching card outlines. The dark portfolio theme uses black backgrounds and its own border and text colors.
+- `lang` defaults to `en`. Switching to `jp` sets the document language to `ja`, translates the marked labels, and dispatches `languagechange` so the renderer and theme controls refresh. The HTML shells start with `lang="en"`. The saved content preference is read at startup, and the document language is updated when the user switches languages.
 
-| Method | URI | Next implementation | Laravel implementation | Behavior |
-| --- | --- | --- | --- | --- |
-| GET | / | app/page.tsx | PortfolioController@home | Portfolio |
-| GET | /admin | app/admin/page.tsx | PortfolioController@admin | Static dashboard prototype |
-| GET | /json-generator | app/json-generator/page.tsx | PortfolioController@jsonGenerator | Client-side JSON draft generator |
+### 3.3 Skills and Earth scene
 
-All Laravel routes are public GET routes. There are no write routes, routes/api.php, authentication endpoints, or persistence operations.
+`populateSkills()` uses ordered lists of names to select records for Programming Languages, Frameworks and Libraries, Databases, Tools and Technologies, and Language. Names must match the entries in `data.js`. Language credentials use a hyphen to separate the label and level. JLPT N2 and CEFR B2 render as two-part badges.
 
-The portfolio shell contains about, skills, profile cards, experience, education, repositories, blogs, contact, and footer sections. The Next shell uses PortfolioSection; the Blade shell has separate markup. Navigation data-nav-section values correspond to section data-section values.
+The Three.js module has its own list of 21 technologies. Three tilted orbits carry hexagonal skill icons and moving stars around a translucent Earth. The Earth writes to the depth buffer so icons disappear behind it, and the hover logic suppresses their tooltips while occluded. The scene supports drag rotation, mouse or touch tooltips, responsive framing, and theme updates. Reduced motion pauses automatic orbital movement, and the frame loop pauses while the document is hidden.
 
-## 4. Client behavior
+The Earth texture at `public/images/earth-blue-marble.webp` is derived from [NASA's Blue Marble: Next Generation imagery](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/).
 
-### 4.1 Navigation and motion
+The module waits about five seconds for the Three.js global, then leaves the canvas empty if the CDN script never becomes available. Renderer creation or startup failures after Three.js is available display text chips. Individual icons fall back to short text labels when their glyphs are unavailable.
 
-Next uses ScrollSpy and ScrollReveal. The legacy Blade path uses jQuery/Waypoints from main.js. Shared CSS contains responsive breakpoints and reduced-motion behavior. The mobile menu toggles the offcanvas body class. Navigation changes must be checked in both shells.
+## 4. Content and export formats
 
-### 4.2 Theme and language
+### 4.1 Portfolio data
 
-lang defaults to en and may be set to jp. Switching language updates localStorage, translates labels, updates html lang to en or ja, dispatches languagechange, and refreshes browser-rendered data and theme controls. The Next layout initially declares lang=en and the browser module corrects it after hydration.
+[`public/user-data/data.js`](public/user-data/data.js) holds the browser's English and Japanese records. Call `getPortfolioData()` after a language change to retrieve the active language.
 
-portfolio-theme accepts light or dark. If absent, the browser uses prefers-color-scheme. Controls update data-theme, icon, label, aria-label, and aria-pressed. The preference is local and non-sensitive.
+```text
+bio: string[]
+skills: { name, icon, color }[]
+experience: { title, duration, subtitle, details: string[], tags: string[], icon }[]
+education: { title, duration, subtitle, details: string[], tags: string[], icon }[]
+contactLinks: { label, link, icon }[]
+footer: { label, data: ({ text, link } | string)[] }[]
+```
 
-### 4.3 Skills and globe
+The `copyright-text` footer record supplies the strings beneath the quick links. [`public/user-data/portfolio.json`](public/user-data/portfolio.json) is a manual export with `schemaVersion: 1`, `source`, and `languages.en` and `languages.jp`. Use `data.js` for live edits.
 
-public/index.js groups data.js skills into programming, frameworks/libraries, databases, tools/technologies, and language categories. The category names are separate from the skill records.
+### 4.2 JSON generator drafts
 
-technology-skills-globe.js has its own technology list and creates a Three.js scene with a perspective camera, translucent Earth, atmosphere, three inclined orbital paths, hexagonal skill icons, moving stars, tooltip, hover, drag/touch interaction, resize handling, and theme response. The Earth texture uses NASA's [Blue Marble: Next Generation imagery](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/). If Three.js/WebGL initialization is unavailable, it renders styled text fallback chips. Reduced motion limits animation. Update both lists when visible skills change.
+Both generators format JSON in the browser and offer clipboard copy. Their output is a draft that requires manual adaptation before use as portfolio data.
 
-## 5. Data contracts
-
-### 5.1 Source data
-
-public/user-data/data.js contains parallel en and jp records:
-
-    bio: string[]
-    skills: { name, icon, color }[]
-    experience: { title, duration, subtitle, details, tags, icon }[]
-    education: { title, duration, subtitle, details, tags, icon }[]
-    contactLinks: { label, link, icon }[]
-    footer: { label, data }[]
-
-The module exports current-language data at module load time and getPortfolioData() for re-reading after a language event. urls.js builds GitConnected, Medium/RSS2JSON, and pinned-repository URLs.
-
-### 5.2 JSON snapshot
-
-public/user-data/portfolio.json is a committed export:
-
-    {
-      "schemaVersion": 1,
-      "source": "public/user-data/data.js",
-      "languages": {
-        "en": { "bio": [], "skills": [], "experience": [], "education": [], "contactLinks": [], "footer": [] },
-        "jp": { "bio": [], "skills": [], "experience": [], "education": [], "contactLinks": [], "footer": [] }
-      }
-    }
-
-Neither runtime fetches it and there is no synchronization mechanism.
-
-### 5.3 Generator outputs
-
-The Next generator is an in-memory draft tool. It outputs bio, skills, experience, education, and contactLinks. Skills contain only name; experience/education details remain strings; contacts use text and link. It does not output footer data or save/download a file.
-
-The Blade generator uses an independent DOM script. It outputs the same sections plus footer; contacts include label, link, and icon; footer records include label and data. It pre-fills a hard-coded copy of current data. Neither generator validates against a schema or persists output.
-
-## 6. External integrations
-
-| Integration | Endpoint source | Current use |
+| Field | Next.js generator | Blade generator |
 | --- | --- | --- |
-| Medium | api.rss2json.com via urls.js | Up to three blog cards |
-| Pinned repositories | pinned.berrysauce.dev via urls.js | Up to four repository cards |
-| GitConnected | gitconnected.com via urls.js | Uses basics.name to set document title |
-| CDN assets | layout and Blade templates | Fonts, icons, Three.js, Lit, Bootstrap, jQuery, Waypoints, Modernizr |
+| `bio` | Array from nonempty textarea lines | Array from nonempty bio fields |
+| `skills` | Array of `{ name }` objects | Array of selected skill-name strings |
+| `experience`, `education` | Entries with string `details` and a `tags` array | Entries with comma-split `details`, a `tags` array, and an `icon` |
+| `contactLinks` | `{ text, link }` | `{ label, link, icon }` |
+| `footer` | Omitted from the draft | `{ label, data }` entries from plain lines or text and URL pairs separated by a pipe |
 
-Requests are browser-side, read-only, and credential-free. Failures produce warnings, empty content, or the globe fallback. CORS, rate limits, endpoint changes, and network availability are external risks. Treat response fields as untrusted input.
+Next starts with form defaults in React state. Blade prefills a separate, hard-coded sample. Its experience exporter currently takes the first selected tag, while education exports all selected tags. Both drafts are temporary and require adding fields where the active portfolio schema expects them, such as skill icon and color.
 
-## 7. Laravel infrastructure
+## 5. Browser integrations
 
-The default .env.example configures SQLite, database-backed sessions/cache/queues, and log mail. Migrations are Laravel defaults for users, sessions, cache, and jobs. App/Models/User.php is the only application model. The default seeder creates a user; no portfolio, project, blog, contact, or skill tables exist.
+| Service | Source | Rendering behavior |
+| --- | --- | --- |
+| Pinned repositories | `pinned.berrysauce.dev` via `public/user-data/urls.js` | Renders up to four entries from the returned array. Empty responses leave the card area empty. |
+| Medium through RSS2JSON | `api.rss2json.com` via `public/user-data/urls.js` | Uses the first three `items`, strips markup from blog excerpts, and formats relative dates. Empty or failed feeds collapse the blog card list. Blade also hides the Blogs section at widths of 992 px and below. |
+| GitConnected | `gitconnected.com` via `public/user-data/urls.js` | Uses `basics.name` as the browser document title when returned. |
+| GitHub Users API | `api.github.com/users/` via `public/js/profile-card.js` | Populates the Blade GitHub card with the public avatar, profile URL, repository count, and follower and following counts. |
 
-The admin page is not protected by auth middleware and is not an administrative surface. Sanctum, Passport, JWT, custom policies, and gates are not installed or used. Future writes require authentication, authorization, CSRF protection, validation, and persistence design.
+These integrations are public browser reads and rely on endpoint availability, compatible responses, and CORS. The profile-card module contains an optional LeetCode handler for pages with a `.leetcode-card` placeholder. Third-party CDNs also serve fonts, icon glyphs, Lit modules, and Three.js. Keep external fields escaped or validated when extending the renderer.
 
-## 8. Security and privacy requirements
+## 6. Laravel infrastructure
 
-- Keep APP_KEY, credentials, and future API secrets out of source control.
-- Set APP_DEBUG=false and use HTTPS in production.
-- Keep Blade output escaped unless trusted HTML is deliberately required.
-- Pin CDN assets where supply-chain reproducibility matters.
-- Do not trust or execute external response content.
-- Treat browser language/theme preferences as non-sensitive local storage.
+The Laravel runtime uses its framework migrations for users, sessions, cache, and jobs. The example environment uses SQLite, database-backed sessions, cache and queues, and the log mailer. `App\Models\User` is the application model, and the default seeder creates a sample user. The portfolio content is stored in its shared browser assets.
 
-## 9. Operations and deployment
+The admin dashboard is a display prototype. Application writes would require a data model, authentication, authorization, validation, and CSRF protection. Keep application keys and deployment credentials in the environment. The default console route provides the sample `inspire` command. The application currently defines zero scheduled tasks.
 
-### 9.1 Checks
+## 7. Operations and maintenance
 
-    npm run build
-    php artisan test
-    php artisan view:cache
-    php artisan route:list
-    git diff --check
+### 7.1 Verification
 
-The feature test covers HTTP 200 responses for all three Laravel routes. There are no dedicated Next.js or browser end-to-end tests.
+```sh
+npm run build
+php artisan test
+php artisan view:cache
+php artisan route:list --except-vendor
+docker compose config --quiet
+git diff --check
+```
 
-### 9.2 Next.js deployment
+The PHPUnit tests cover successful responses for the three portfolio pages and include the two scaffold examples. Use `php artisan route:list` for the full Laravel route inventory. Browser verification complements the build and feature tests:
 
-Vercel uses vercel.json and npm run build. Docker uses Node 22 bookworm-slim, npm ci, a separate build stage, and next start as the non-root node user on port 3000. compose.yaml publishes port 3000 and restarts the service unless stopped.
+- Open the portfolio on desktop and mobile. Switch language and theme, reload, and check that the preferences persist.
+- Confirm the badges, scroll navigation, profile cards, timelines, Contact links, and footer layout. Check the Earth with normal and reduced motion, including drag, hover, and the globe hiding icons as they orbit behind it.
+- Check the repository and blog lists with data and with empty responses. Open the generator, create a draft, and test copying on localhost or HTTPS.
 
-### 9.3 Laravel deployment
+### 7.2 Next.js deployment
 
-Serve the Laravel project with public/ as the web root:
+`vercel.json` selects the Next.js preset and `npm run build`. Docker uses Node 22 Bookworm Slim, installs locked dependencies with `npm ci`, builds in a separate stage, and starts Next.js as the non-root `node` user. Compose publishes port 3000 and uses the `unless-stopped` restart policy.
 
-    composer install --no-dev --prefer-dist --optimize-autoloader
-    php artisan migrate --force
-    php artisan config:cache
-    php artisan route:cache
-    php artisan view:cache
+### 7.3 Laravel
 
-Keep storage/ and bootstrap/cache/ writable. Queue workers and schedulers are unnecessary because there are no custom jobs or schedules. Create a storage link only if public storage files are introduced.
+Serve the Laravel application from `public/`. Configure `APP_KEY`, database credentials, `APP_DEBUG=false`, and HTTPS. Keep `storage/` and `bootstrap/cache/` writable.
 
-## 10. Known limitations and maintenance rules
+```sh
+composer install --no-dev --prefer-dist --optimize-autoloader
+php artisan migrate --force
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
 
-1. Next and Blade templates are parallel copies and can drift.
-2. Portfolio content is duplicated by language in a browser module, not managed by Laravel.
-3. The active build is Next.js; the Laravel Vite scaffold is inactive for the portfolio.
-4. The categorized skill list and globe list are independent and require coordinated updates.
-5. External integrations are not contract-tested in this repository.
-6. Admin and generator pages are prototypes with no persistence or access control.
-7. The JSON snapshot is a manually synchronized export, not an API response.
+### 7.4 Maintenance
 
-When changing the site, keep both language objects aligned, add both translation keys, update both page shells when shared markup changes, preserve responsive/reduced-motion behavior, synchronize the JSON snapshot when required, and run the checks in section 9.1.
+- Keep the English and Japanese content keys aligned. For interface text, update both dictionaries in `public/js/i18n.js`.
+- When adding a skill, update its record and its category membership. Update the globe list for technologies that should orbit the Earth. Synchronize the manual export when publishing a refreshed snapshot.
+- Keep the Next.js and Blade shells in step for shared layout changes. Test changes to motion, language, and navigation at both desktop and mobile widths.
+- Keep generator prefills and output contracts deliberate. Use explicit field mapping when adapting a generated draft for the live portfolio.
