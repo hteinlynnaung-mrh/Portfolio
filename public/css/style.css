@@ -2035,7 +2035,7 @@ html[data-theme="dark"] .technology-skills-tooltip {
 }
 
 html[data-theme="light"] .technology-skills-globe {
-  background: radial-gradient(ellipse at center, #f7fcfa, var(--bg-primary));
+  background: radial-gradient(ellipse at center, #f1fcfd, #d5f2f6);
   box-shadow: inset 0 0 70px rgba(44, 126, 105, 0.12);
 }
 
