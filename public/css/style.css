@@ -120,7 +120,7 @@ figure figcaption {
 
 #colorlib-page,
 .generator-page {
-  --background-wash: rgb(236 250 246 / 50%);
+  --background-wash: rgb(236 250 246 / 60%);
   background:
     linear-gradient(var(--background-wash), var(--background-wash)),
     url("../images/aqua-waves.webp") center / cover no-repeat fixed;
