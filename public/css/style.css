@@ -1261,7 +1261,7 @@ footer {
   border: 1px solid var(--border-color);
   border-radius: 12px;
   color: var(--text-primary);
-  background: rgba(247, 252, 250, 0.56);
+  background: rgba(231, 250, 253, 0.56);
   font-size: 1.05em;
   font-weight: 600;
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -1275,7 +1275,7 @@ footer {
 .footer-link-card:hover,
 .footer-link-card:focus-visible {
   color: var(--text-primary);
-  background: var(--card-bg-white);
+  background: #f1fcfd;
   box-shadow: 0 6px 14px rgba(38, 104, 86, 0.12);
   transform: translateY(-2px);
 }
