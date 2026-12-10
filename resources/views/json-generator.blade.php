@@ -124,7 +124,7 @@
       </div>
     </div>
 
-    <form id="resumeForm">
+    <form id="resumeForm" inert>
       <!-- Bio -->
       <fieldset>
         <div class="legend">Bio</div>
@@ -194,27 +194,10 @@
     <pre id="output"></pre>
 
     <script>
-      const skillsList = [
-        "HTML5",
-        "CSS",
-        "Bootstrap",
-        "Tailwind CSS",
-        "React",
-        "JavaScript",
-        "Java",
-        "Spring Boot",
-        "PHP",
-        "Laravel",
-        "Golang",
-        "Git and GitHub",
-        "MySQL",
-        "PostgreSQL",
-        "MongoDB",
-        "Docker",
-        "JLPT-N2",
-      ];
-
+      const skillsList = [];
+      const form = document.getElementById("resumeForm");
       const skillsSelect = document.getElementById("skillsSelect");
+      const defaultDetails = new WeakMap();
 
       function populateSkills() {
         skillsSelect.innerHTML = "";
@@ -225,7 +208,6 @@
           skillsSelect.appendChild(opt);
         });
       }
-      populateSkills();
 
       function addNewSkill() {
         const newSkill = document.getElementById("newSkill").value.trim();
@@ -245,7 +227,14 @@
         container.appendChild(el);
       }
 
-      function addExperience() {
+      function populateTags(select, tags) {
+        const selected = new Set(tags);
+        for (const tag of new Set([...tags, ...skillsList])) {
+          select.add(new Option(tag, tag, false, selected.has(tag)));
+        }
+      }
+
+      function addExperience(tags = []) {
         const container = document.getElementById("experienceFields");
         const div = document.createElement("div");
         div.className = "section";
@@ -254,17 +243,15 @@
     <input type="text" placeholder="Duration" name="exp_duration">
     <input type="text" placeholder="Subtitle" name="exp_subtitle">
     <textarea placeholder="Details (comma separated)" name="exp_details"></textarea>
-    <select name="exp_tags" multiple size="5">
-      ${skillsList
-            .map((skill) => `<option value="${skill}">${skill}</option>`)
-            .join("")}
-    </select>
+    <select name="exp_tags" multiple size="5"></select>
     <input type="text" placeholder="Icon" name="exp_icon">
   `;
+        populateTags(div.querySelector("[name=exp_tags]"), tags);
         container.appendChild(div);
+        return div;
       }
 
-      function addEducation() {
+      function addEducation(tags = []) {
         const container = document.getElementById("educationFields");
         const div = document.createElement("div");
         div.className = "section";
@@ -273,14 +260,12 @@
     <input type="text" placeholder="Duration" name="edu_duration">
     <input type="text" placeholder="Subtitle" name="edu_subtitle">
     <textarea placeholder="Details (comma separated)" name="edu_details"></textarea>
-    <select name="edu_tags" multiple size="5">
-      ${skillsList
-            .map((skill) => `<option value="${skill}">${skill}</option>`)
-            .join("")}
-    </select>
+    <select name="edu_tags" multiple size="5"></select>
     <input type="text" placeholder="Icon" name="edu_icon">
   `;
+        populateTags(div.querySelector("[name=edu_tags]"), tags);
         container.appendChild(div);
+        return div;
       }
 
       function addContact() {
@@ -306,9 +291,14 @@
         container.appendChild(div);
       }
 
-      document
-        .getElementById("resumeForm")
-        .addEventListener("submit", function (e) {
+      function readDetails(field) {
+        // Keep commas inside the original entries when the prefill is unedited.
+        const details = defaultDetails.get(field);
+        if (details && field.value === details.join(", ")) return details;
+        return field.value.split(",").map((detail) => detail.trim()).filter(Boolean);
+      }
+
+      form.addEventListener("submit", function (e) {
           e.preventDefault();
 
           const bioArr = Array.from(
@@ -326,16 +316,10 @@
             title: sec.querySelector("[name=exp_title]").value,
             duration: sec.querySelector("[name=exp_duration]").value,
             subtitle: sec.querySelector("[name=exp_subtitle]").value,
-            details: sec
-              .querySelector("[name=exp_details]")
-              .value.split(",")
-              .map((s) => s.trim())
-              .filter(Boolean),
-            tags: sec
-              .querySelector("[name=exp_tags]")
-              .value.split(",")
-              .map((tag) => tag.trim())
-              .filter(Boolean),
+            details: readDetails(sec.querySelector("[name=exp_details]")),
+            tags: Array.from(
+              sec.querySelector("[name=exp_tags]").selectedOptions
+            ).map((opt) => opt.value),
             icon: sec.querySelector("[name=exp_icon]").value,
           }));
 
@@ -345,11 +329,7 @@
             title: sec.querySelector("[name=edu_title]").value,
             duration: sec.querySelector("[name=edu_duration]").value,
             subtitle: sec.querySelector("[name=edu_subtitle]").value,
-            details: sec
-              .querySelector("[name=edu_details]")
-              .value.split(",")
-              .map((s) => s.trim())
-              .filter(Boolean),
+            details: readDetails(sec.querySelector("[name=edu_details]")),
             tags: Array.from(
               sec.querySelector("[name=edu_tags]").selectedOptions
             ).map((opt) => opt.value),
@@ -400,202 +380,34 @@
           alert("JSON copied! Add this to your portfolio website -> data.js.");
         });
       }
-      // --- Prefill Data ---
-      const prefillData = {
-        bio: [
-          "Hi, I’m Htein Lynn Aung, a Software Engineering student at North Chiang Mai University.Currently, I am deeply immersed in the fundamentals of Computer Science and the Software Development Life Cycle (SDLC). I believe that building great software starts with a strong architectural foundation and a clear understanding of the development process.My journey doesn't stop at development; I am highly motivated to expand my expertise into Cloud Engineering and DevOps. I am passionate about bridging the gap between code and infrastructure to build scalable, efficient, and automated systems.",
-        ],
-        skills: [
-          "HTML5",
-          "CSS",
-          "Bootstrap",
-          "Tailwind CSS",
-          "React",
-          "JavaScript",
-          "Java",
-          "Spring Boot",
-          "PHP",
-          "Laravel",
-          "Golang",
-          "Git and GitHub",
-          "MySQL",
-          "PostgreSQL",
-          "MongoDB",
-          "Docker",
-          "JLPT-N2",
-        ],
-        experience: [
-          {
-            title: "Production Supervisor",
-            duration: "December 2019 - July 2023",
-            subtitle: "Hana Seimitsu Co.,Ltd.  /  Yangon, Myanmar",
-            details: ["Experienced Production Supervisor with over 3 years of expertise at Hana Seimitsu Co., Ltd. Specialize in manufacturing precision molds using advanced automation systems to optimize production efficiency and quality."],
-            tags: [
-              "Automation Systems",
-              "AutoCad 2D",
-              "Production Efficiency",
-              "Quality Control"
-            ],
-            icon: "heartbeat",
-          },
-          {
-            title: "Special Skills Worker-1(Restaurant)",
-            duration: "January 2024 - April 2025",
-            subtitle: "Ippinko Co.,Ltd.  /  Yokohama, Japan",
-            details: [
-              "Experienced Cook with over a year of expertise in Japanese and Chinese cuisine. Beyond culinary skills, I have a solid understanding of restaurant operational systems, ensuring efficient workflow and service quality.",
-            ],
-            tags: [
-              "Japanese Cuisine",
-              "Chinese Cuisine",
-              "Restaurant Operations",
-              "Workflow Optimization"
-            ],
-            icon: "qrcode",
-          },
-        ],
-        
-        "education": [
-          {
-            "title": "Bachelor of Engineering in Software Engineering",
-            "duration": "June 2025 - May 2028",
-            "subtitle": "North Chiang Mai University, Thailand",
-            "details": [
-               "I am currently pursuing a Bachelor of Engineering in Software Engineering at North Chiang Mai University. I'm on a fast-track program with three semesters per year, aiming to complete my degree within three consecutive years."
-            ],
-            "tags": [
-              "Software Engineering",
-              "Computer Science",
-              "Programming",
-              "Software Development"
-            ],
-            "icon": "graduation-cap"
-          },
-          {
-            "title": "Diploma in Electronic Communication Engineering",
-            "duration": "December 2016 - October 2019",
-            "subtitle": "Association of Govenment Technical Institute (AGTI), Myanmar",
-            "details": [
-              "I attended Government Technical College (Wakema) from 2016 to 2019, specializing in Electronic Communication. I successfully completed the course with a credit standing."
-            ],
-            "tags": [
-              "Electronic Communication",
-              "Programming & Networking",
-              "Signal Processing",
-              "Circuit Design"
-            ],
-            "icon": "graduation-cap"
-          },
-        ],
-        "contactLinks": [
-          {
-            "label": "Email",
-            "link": "mailto:hteinlynnaung.1111@gmail.com",
-            "icon": "fa fa-envelope"
-          },
-          {
-            "label": "LinkedIn",
-            "link": "https://www.linkedin.com/in/htein-software-engineer/",
-            "icon": "fa-brands fa-linkedin"
-          },
-          {
-            "label": "GitHub",
-            "link": "https://github.com/hteinlynnaung-mrh",
-            "icon": "fa-brands fa-github"
-          },
-          {
-            "label": "Htein's Bakery",
-            "link": "https://htein-bakery.vercel.app/",
-            "icon": "fa fa-coffee"
+      function prefillTimeline(entries, addEntry, prefix) {
+        entries.forEach((entry) => {
+          const row = addEntry(entry.tags);
+          for (const field of ["title", "duration", "subtitle", "icon"]) {
+            row.querySelector(`[name=${prefix}_${field}]`).value = entry[field];
           }
-        ],
-        "footer": [
-          {
-            "label": "Links",
-            "data": [
-            {
-              "text": "Buy me a coffee",
-              "link": "https://htein-bakery.vercel.app/"
-            },
-            {
-              "text": "Github",
-              "link": "https://github.com/hteinlynnaung-mrh/hteinlynnaung-mrh.github.io"
-            }
-            ]
-          },
-          {
-            "label": "Pages",
-            "data": [
-              {
-                "text": "Admin Dashboard",
-                "link": "/admin"
-              },
-              {
-                "text": "Generate JSON data",
-                "link": "/json-generator"
-              }
-            ]
-          },
-          {
-            "label": "copyright-text",
-            "data": [
-            "Built with HTML, CSS, JavaScript, and ❤️"
-            ]
-          }
-      ]
-      };
 
-      // --- Populate on Load ---
-      window.addEventListener("DOMContentLoaded", () => {
-        // Bio
+          const details = row.querySelector(`[name=${prefix}_details]`);
+          details.value = entry.details.join(", ");
+          defaultDetails.set(details, entry.details);
+        });
+      }
+
+      function prefillForm(prefillData) {
         const bioContainer = document.getElementById("bioFields");
         bioContainer.innerHTML = "";
         prefillData.bio.forEach((line) => {
-          const t = document.createElement("textarea");
-          t.value = line;
-          bioContainer.appendChild(t);
+          const textarea = document.createElement("textarea");
+          textarea.value = line;
+          bioContainer.appendChild(textarea);
         });
 
-        // Skills
+        skillsList.push(...prefillData.skills.map(({ name }) => name));
         populateSkills();
-        Array.from(skillsSelect.options).forEach((opt) => {
-          if (prefillData.skills.includes(opt.value)) opt.selected = true;
-        });
+        Array.from(skillsSelect.options).forEach((opt) => { opt.selected = true; });
 
-        prefillData.experience.forEach((exp) => {
-          addExperience();
-          const sec = document.querySelectorAll("#experienceFields .section");
-          const last = sec[sec.length - 1];
-          last.querySelector("[name=exp_title]").value = exp.title;
-          last.querySelector("[name=exp_duration]").value = exp.duration;
-          last.querySelector("[name=exp_subtitle]").value = exp.subtitle;
-          last.querySelector("[name=exp_details]").value = exp.details.join(", ");
-          Array.from(last.querySelector("[name=exp_tags]").options).forEach(
-            (opt) => {
-              if (exp.tags.includes(opt.value)) opt.selected = true;
-            }
-          );
-          last.querySelector("[name=exp_icon]").value = exp.icon;
-        });
-
-
-        // Education
-        prefillData.education.forEach((edu) => {
-          addEducation();
-          const sec = document.querySelectorAll("#educationFields .section");
-          const last = sec[sec.length - 1];
-          last.querySelector("[name=edu_title]").value = edu.title;
-          last.querySelector("[name=edu_duration]").value = edu.duration;
-          last.querySelector("[name=edu_subtitle]").value = edu.subtitle;
-          last.querySelector("[name=edu_details]").value =
-            edu.details.join(", ");
-          Array.from(last.querySelector("[name=edu_tags]").options).forEach(
-            (opt) => {
-              if (edu.tags.includes(opt.value)) opt.selected = true;
-            }
-          );
-          last.querySelector("[name=edu_icon]").value = edu.icon;
-        });
+        prefillTimeline(prefillData.experience, addExperience, "exp");
+        prefillTimeline(prefillData.education, addEducation, "edu");
 
         // Contact Links
         prefillData.contactLinks.forEach((contact) => {
@@ -621,6 +433,17 @@
             )
             .join("\n");
         });
+      }
+
+      window.addEventListener("DOMContentLoaded", async () => {
+        try {
+          const { getPortfolioData } = await import("{{ asset('user-data/data.js') }}");
+          prefillForm(getPortfolioData());
+        } catch (error) {
+          console.warn("Portfolio defaults are unavailable.", error);
+        } finally {
+          form.inert = false;
+        }
       });
     </script>
 </body>

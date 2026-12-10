@@ -146,9 +146,7 @@ function populateSkills(items, id) {
                   <span
                     class="skill-chip${level ? " skill-chip-language" : ""}"
                     style="--skill-color: ${item.color}; --skill-foreground: ${
-                      ["#F7DF1E", "#FFD700"].includes(item.color)
-                        ? "#1d1d1d"
-                        : "#fff"
+                      item.color === "#FFD700" ? "#1d1d1d" : "#fff"
                     }"
                   >
                     <i class="${item.icon} colored skill-icon" aria-hidden="true"></i>
