@@ -91,10 +91,12 @@ function populateSkills(items, id) {
   const categories = [
     {
       title: "skill_group_programming",
+      symbol: "💻",
       names: ["HTML5", "CSS", "JavaScript", "Java", "PHP", "Golang", "Python"],
     },
     {
       title: "skill_group_frameworks",
+      symbol: "⚛️",
       names: [
         "Bootstrap",
         "Tailwind CSS",
@@ -108,13 +110,15 @@ function populateSkills(items, id) {
     },
     {
       title: "skill_group_databases",
+      symbol: "🗄️",
       names: ["MySQL", "PostgreSQL", "MongoDB"],
     },
     {
       title: "skill_group_tools",
+      symbol: "🛠️",
       names: ["Git&GitHub", "Docker"],
     },
-    { title: "skill_group_language", names: ["JLPT-N2"] },
+    { title: "skill_group_language", symbol: "🇯🇵", names: ["JLPT-N2"] },
   ];
 
   const groupedSkills = categories
@@ -131,12 +135,16 @@ function populateSkills(items, id) {
       ${groupedSkills.map(
         (group) => html`
           <div class="skill-group">
-            <h3 class="skill-group-title">${t(group.title)}</h3>
+            <h3 class="skill-group-title">
+              <span aria-hidden="true">${group.symbol}</span>
+              <span>${t(group.title)}</span>
+            </h3>
             <div class="skill-chips">
-              ${group.skills.map(
-                (item) => html`
+              ${group.skills.map((item) => {
+                const isLanguage = item.name === "JLPT-N2";
+                return html`
                   <span
-                    class="skill-chip"
+                    class="skill-chip${isLanguage ? " skill-chip-language" : ""}"
                     style="--skill-color: ${item.color}; --skill-foreground: ${
                       ["#F7DF1E", "#FFD700"].includes(item.color)
                         ? "#1d1d1d"
@@ -144,10 +152,12 @@ function populateSkills(items, id) {
                     }"
                   >
                     <i class="${item.icon} colored skill-icon" aria-hidden="true"></i>
-                    <span>${item.name}</span>
+                    ${isLanguage
+                      ? html`<span>JLPT</span> <span class="skill-chip-level">N2</span>`
+                      : html`<span>${item.name}</span>`}
                   </span>
-                `
-              )}
+                `;
+              })}
             </div>
           </div>
         `

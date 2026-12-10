@@ -738,8 +738,8 @@ html[data-theme="dark"] .about-card {
 .skills-groups {
   display: flex;
   flex-direction: column;
-  gap: 1em;
-  margin-top: 1.5em;
+  gap: 28px;
+  margin-top: 20px;
 }
 
 .skill-group {
@@ -747,56 +747,76 @@ html[data-theme="dark"] .about-card {
 }
 
 .skill-group-title {
-  margin: 0 0 0.8em;
-  padding-bottom: 0.45em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--border-color);
-  font-family: "Montserrat", sans-serif;
-  font-size: 22px;
+  font-family: system-ui, sans-serif;
+  font-size: 21px;
   font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .skill-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 5px 4px;
 }
 
 .skill-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 0 14px;
+  gap: 9px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 10px;
   background: var(--skill-color);
   color: var(--skill-foreground);
-  border: 0;
-  font-size: 12px;
+  border-radius: 0;
+  font-family: Verdana, sans-serif;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  line-height: 1;
+  letter-spacing: 1px;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.skill-chip:hover {
-  color: var(--skill-foreground);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+.skill-group-title > span,
+.skill-chip > span {
+  margin: 0;
+  font-family: inherit;
+}
+
+.skill-chip-language {
+  padding-right: 0;
+  background: #555;
+  color: #fff;
+}
+
+.skill-chip-level {
+  display: grid;
+  align-self: stretch;
+  place-items: center;
+  padding: 0 12px;
+  background: #e40017;
 }
 
 .skill-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 21px;
-  color: var(--skill-foreground) !important;
-  font-size: 20px;
+  min-width: 14px;
+  color: inherit !important;
+  font-size: 14px;
   line-height: 1;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 .skill-chip .skill-icon::before {
-  color: var(--skill-foreground) !important;
+  color: inherit !important;
 }
 
 .technology-skills-globe {
@@ -878,22 +898,10 @@ html[data-theme="dark"] .about-card {
 
 @media screen and (max-width: 768px) {
   .skills-groups {
-    gap: 1.6em;
+    gap: 24px;
   }
 
   .skill-group-title {
-    font-size: 18px;
-  }
-
-  .skill-chip {
-    min-height: 34px;
-    padding: 0 11px;
-    font-size: 11px;
-    letter-spacing: 1px;
-  }
-
-  .skill-icon {
-    min-width: 19px;
     font-size: 18px;
   }
 
