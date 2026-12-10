@@ -1334,7 +1334,6 @@ hr {
 .repo-card {
   border-radius: 5px;
   margin: 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
   flex: 1 0 48%;
   padding: 10px;
   font-size: 14px;
@@ -1343,7 +1342,14 @@ hr {
   cursor: pointer;
 }
 
-.repo-card:hover {
+.repo-card,
+.contact-links-list .contact-link {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.repo-card:hover,
+.contact-links-list li:hover > .contact-link,
+.contact-links-list .contact-link:focus-visible {
   transform: translateY(-5px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
@@ -1615,13 +1621,6 @@ strong {
   height: 100%;
   padding: 6px 12px;
   text-align: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.contact-links-list li:hover > .contact-link,
-.contact-links-list .contact-link:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-interactive) 30%, transparent);
 }
 
 .contact-links-list .contact-link:focus-visible {
