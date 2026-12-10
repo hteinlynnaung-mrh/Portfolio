@@ -318,18 +318,16 @@ function populateLinks(items, id) {
 
   if (id === "footer") {
     const footerTemplate = html`
-      <div class="footer-links-card" aria-label="Quick links">
-        <nav class="footer-links-grid">
-          ${footerLinks.map(
-            (data) => html`
-              <a class="footer-link-card" href="${data.link || "#"}">
-                <span>${data.text}</span>
-                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-              </a>
-            `
-          )}
-        </nav>
-      </div>
+      <nav class="footer-links-grid" aria-label="Quick links">
+        ${footerLinks.map(
+          (data) => html`
+            <a class="footer-link-card" href="${data.link || "#"}">
+              <span>${data.text}</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          `
+        )}
+      </nav>
       ${copyright ? html`<div class="copyright-text no-print">${copyright.data.map((text) => html`<p>${text}</p>`)}</div>` : ""}
     `;
     render(footerTemplate, footer);
