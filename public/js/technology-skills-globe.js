@@ -100,7 +100,7 @@ class TechnologySkillsGlobe {
       new THREE.SphereGeometry(1.9, 64, 48),
       new THREE.MeshBasicMaterial({
         transparent: true,
-        depthWrite: false,
+        depthWrite: true,
       })
     );
     earth.visible = false;
@@ -219,8 +219,11 @@ class TechnologySkillsGlobe {
         transparent: true,
         opacity: 0.55,
         blending: THREE.AdditiveBlending,
+        depthTest: false,
+        depthWrite: false,
       })
     );
+    this.stars.renderOrder = -2;
     this.scene.add(this.stars);
   }
 
@@ -376,6 +379,8 @@ class TechnologySkillsGlobe {
           color: 0xffffff,
         })
       );
+      // Draw icons after the Earth so its depth clips them at the horizon.
+      mesh.renderOrder = 1;
       mesh.userData.node = node;
       node.mesh = mesh;
       group.add(mesh);
@@ -506,6 +511,7 @@ class TechnologySkillsGlobe {
         geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
         const path = new THREE.Line(geometry, new THREE.LineBasicMaterial({
           transparent: true,
+          depthTest: false,
           depthWrite: false,
         }));
         // The rear half of the orbit shows through the Earth.
@@ -516,6 +522,7 @@ class TechnologySkillsGlobe {
         const spark = new THREE.Sprite(new THREE.SpriteMaterial({
           map: texture,
           transparent: true,
+          depthTest: false,
           depthWrite: false,
         }));
         spark.userData.phase = orbit.phase + slot * spacing;
@@ -578,6 +585,7 @@ class TechnologySkillsGlobe {
     if (!this.renderer || !this.nodes.length) return;
     this.raycaster.setFromCamera(this.pointer, this.camera);
     const meshes = this.nodes.filter((node) => node.mesh).map((node) => node.mesh);
+    if (this.earth.visible) meshes.push(this.earth);
     const hit = this.raycaster.intersectObjects(meshes)[0];
     this.setHovered(hit?.object?.userData?.node || null);
   }
@@ -599,7 +607,18 @@ class TechnologySkillsGlobe {
 
   positionTooltip(node) {
     if (!this.tooltip || !node?.mesh) return;
-    const point = node.group.getWorldPosition(new THREE.Vector3()).project(this.camera);
+    const point = node.group.getWorldPosition(this.nodePosition);
+    const distance = point.distanceTo(this.camera.position);
+    point.project(this.camera);
+    if (this.earth.visible) {
+      this.earth.updateWorldMatrix(true, false);
+      this.raycaster.setFromCamera(point, this.camera);
+      const earthHit = this.raycaster.intersectObject(this.earth)[0];
+      if (earthHit && earthHit.distance < distance) {
+        this.setHovered(null);
+        return;
+      }
+    }
     const left = (point.x + 1) * 50;
     const top = (-point.y + 1) * 50;
     this.tooltip.style.left = `${Math.max(8, Math.min(92, left))}%`;
