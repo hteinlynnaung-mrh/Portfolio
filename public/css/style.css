@@ -3,7 +3,6 @@
   --mint-accent: #236f5c;
   --bg-primary: var(--mint-bg);
   --bg-secondary: #dcf0ea;
-  --mint-decoration: linear-gradient(225deg, #d1ebdf, transparent clamp(19rem, 52vw, 44rem));
   --text-primary: #142a29;
   --text-secondary: #385952;
   --text-muted: #516e68;
@@ -121,7 +120,7 @@ figure figcaption {
 
 #colorlib-page,
 .generator-page {
-  background-image: var(--mint-decoration);
+  background: url("../images/aqua-waves.webp") center / cover no-repeat fixed;
 }
 
 .generator-page {
