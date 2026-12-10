@@ -170,7 +170,7 @@
                 data-animate-effect="fadeInLeft"
               >
                 <div class="about-desc">
-                  <h1><span data-i18n="section_experience_title">Work </span><span style="color: #f9bf3f" data-i18n="section_experience_subtitle">Experience</span></h1>
+                  <h1><span data-i18n="section_experience_title">Work </span><span class="section-accent" data-i18n="section_experience_subtitle">Experience</span></h1>
                 </div>
               </div>
               <div class="timeline-centered" id="experience"></div>
@@ -202,7 +202,7 @@
                     style="color: inherit"
                   >
                       <h1 >
-                        <span data-i18n="section_repos_title">Top </span><span style="color: #f9bf3f" data-i18n="section_repos_subtitle">Repositories</span>
+                        <span data-i18n="section_repos_title">Top </span><span class="section-accent" data-i18n="section_repos_subtitle">Repositories</span>
                         <i
                           class="fa fa-external-link"
                           aria-hidden="true"
@@ -240,7 +240,7 @@
                     style="color: inherit"
                   >
                       <h1>
-                        <span data-i18n="section_blogs_title">Latest </span><span style="color: #f9bf3f" data-i18n="section_blogs_subtitle">Blogs</span>
+                        <span data-i18n="section_blogs_title">Latest </span><span class="section-accent" data-i18n="section_blogs_subtitle">Blogs</span>
                         <i
                           class="fa fa-external-link"
                           aria-hidden="true"

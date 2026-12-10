@@ -13,7 +13,6 @@
   <style>
     body {
       font-family: "Open Sans", sans-serif;
-      background: #f9f9f9;
       color: #333;
     }
 
@@ -110,7 +109,7 @@
       <script type="module" src="{{ asset('js/main.js') }}"></script>
 </head>
 
-<body>
+<body class="generator-page">
   <div class="home-link-wrapper">
     <a href="{{ route('home') }}" class="home-link">
       <i class="fa-solid fa-arrow-left"></i> Home
@@ -120,7 +119,7 @@
   <div class="colorlib-narrow-content generator-section">
     <div class="row row-bottom-padded-sm animate-box" data-animate-effect="fadeInLeft">
       <div class="about-desc text-center">
-        <h1>Resume JSON <span style="color: #f9bf3f">Generator</span></h1>
+        <h1>Resume JSON <span class="section-accent">Generator</span></h1>
         <p>Generate structured JSON data for your portfolio website</p>
       </div>
     </div>
