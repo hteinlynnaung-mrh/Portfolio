@@ -122,6 +122,10 @@ figure figcaption {
 .generator-page {
   --background-wash: rgb(236 250 246 / 70%);
   background:
+    linear-gradient(123deg, transparent 44%, rgb(255 255 255 / 47%) 53%, transparent 64%,
+      rgb(177 238 249 / 31%) 72%, transparent 81%) fixed,
+    radial-gradient(ellipse 48vw 55vh at 97% 8%, rgb(121 208 239 / 46%), transparent 76%) fixed,
+    radial-gradient(ellipse 47vw 48vh at 98% 88%, rgb(189 169 238 / 40%), transparent 84%) fixed,
     linear-gradient(var(--background-wash), var(--background-wash)),
     url("../images/aqua-waves.webp") center / cover no-repeat fixed;
 }
