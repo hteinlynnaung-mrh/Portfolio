@@ -381,8 +381,8 @@ function populateContactLinks(items, id) {
   const contactLinks = document.getElementById(id);
   if (!contactLinks || !items?.length) return;
   const contactLinkTemplate = (item) => html`
-    <li class="profile-card" style="padding: 6px 12px">
-      <a href="${item.link}" target="_blank" class="contact-link">
+    <li>
+      <a href="${item.link}" target="_blank" class="profile-card contact-link">
         <i class="${item.icon}"></i>
         <span class="contact-label">${item.label}</span>
       </a>

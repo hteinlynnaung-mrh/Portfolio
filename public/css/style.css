@@ -1608,12 +1608,36 @@ strong {
   width: 100%;
   padding-left: 0;
   margin-bottom: 0;
+  list-style: none;
 }
 
-.contact-links-list .profile-card {
-  margin: 0;
-  width: 100%;
+.contact-links-list .contact-link {
+  height: 100%;
+  padding: 6px 12px;
   text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-links-list li:hover > .contact-link,
+.contact-links-list .contact-link:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-interactive) 30%, transparent);
+}
+
+.contact-links-list .contact-link:focus-visible {
+  outline: 2px solid var(--accent-interactive);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-links-list .contact-link {
+    transition: none;
+  }
+
+  .contact-links-list li:hover > .contact-link,
+  .contact-links-list .contact-link:focus-visible {
+    transform: none;
+  }
 }
 
 .aligned-content-shell {

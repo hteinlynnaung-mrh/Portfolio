@@ -13,9 +13,8 @@ function linkedinCardTemplate() {
       <div class="profile-header">
         <i class="fa-brands fa-linkedin" style="font-size: 40px; color: #0077b5;"></i>
         <div class="profile-info">
-          <div class="profile-badge badge-linkedin">${t("badge_linkedin")}</div>
           <p class="profile-name">Htein Lynn Aung</p>
-          <p class="profile-username">Software Engineering Student</p>
+          <p class="profile-username">LinkedIn Profile</p>
         </div>
       </div>
       <div style="margin-top: 15px; text-align: center;">
@@ -33,8 +32,8 @@ function githubCardTemplate(user) {
       <div class="profile-header">
         <img class="profile-avatar" src="${avatar_url}" alt="GitHub avatar" />
         <div>
-          <div class="profile-badge badge-github">${t("badge_github")}</div>
           <p class="profile-url">${html_url}</p>
+          <p class="profile-username">GitHub Profile</p>
         </div>
       </div>
       <div class="profile-stats">
