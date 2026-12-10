@@ -506,7 +506,10 @@ body.offcanvas #colorlib-main {
 
 .about-card,
 .profile-cards .profile-card,
-.timeline-centered .timeline-label {
+.timeline-centered .timeline-label,
+.repo-card,
+.contact-links-list .contact-link,
+.aligned-content-shell > footer {
   border: 1px solid var(--card-border-color);
   border-radius: 12px;
 }
@@ -1233,7 +1236,6 @@ footer {
   width: 100%;
   padding: 1.2em;
   border-radius: 16px;
-  background: var(--card-bg);
   box-shadow: 0 12px 28px rgba(35, 55, 80, 0.14);
 }
 
@@ -1332,7 +1334,6 @@ hr {
 }
 
 .repo-card {
-  border-radius: 5px;
   margin: 0;
   flex: 1 0 48%;
   padding: 10px;
@@ -1817,7 +1818,6 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="dark"] .footer-links-card {
-  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 }
 
