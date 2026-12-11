@@ -123,7 +123,7 @@ figure figcaption {
   --background-wash: rgb(236 250 246 / 70%);
   background:
     linear-gradient(215deg, rgb(212 243 250 / 70%), var(--background-wash) 66%) fixed,
-    url("../images/aqua-waves.webp") center / cover no-repeat fixed;
+    var(--page-background-image, url("../images/aqua-waves.webp")) center / cover no-repeat fixed;
 }
 
 html:not([data-theme="dark"]) :is(#colorlib-aside, .colorlib-footer footer) {
@@ -150,6 +150,8 @@ html:not([data-theme="dark"]) :is(
 }
 
 #colorlib-page {
+  --page-background-image: url("../images/fuji-view-hotel.webp");
+  background-position: center top;
   width: 100%;
   overflow: hidden;
   position: relative;
