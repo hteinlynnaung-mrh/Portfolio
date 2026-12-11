@@ -51,7 +51,7 @@ The Next.js profile cards link directly to the profiles. Blade builds its profil
 ### 3.2 Theme and language
 
 - The home shells initialize `data-theme` from `portfolio-theme` or the browser's color-scheme preference. The theme module updates the icon, label, `aria-label`, and `aria-pressed` when the theme changes.
-- The light home page uses `public/images/homepage-background.webp` with a 50% background wash, which gives the photo 50% opacity. The sidebar, footer, and the About Me, LinkedIn, GitHub, Work Experience, Education, Top Repositories, and Contact cards share a pale mint fill (`#dcf0ea`) and a muted mint border (`#a6c9bf`). The Earth container uses an aqua fill. The dark portfolio theme uses black backgrounds and its own border and text colors.
+- The light home page uses `public/images/homepage-background.webp` with a 50% background wash, which gives the photo 50% opacity. The sidebar, footer, and the About Me, LinkedIn, GitHub, Work Experience, Education, Top Repositories, and Contact cards share a soft gray fill (`#e9e7e8`) and a muted pink border (`#d1b8c2`). The Earth container uses an aqua fill. The dark portfolio theme uses black backgrounds and its own border and text colors.
 - `lang` defaults to `en`. Switching to `jp` sets the document language to `ja`, translates the marked labels, and dispatches `languagechange` so the renderer and theme controls refresh. The HTML shells start with `lang="en"`. The saved content preference is read at startup, and the document language is updated when the user switches languages.
 
 ### 3.3 Skills and Earth scene

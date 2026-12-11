@@ -1,6 +1,6 @@
 # Htein Lynn Aung Portfolio
 
-A bilingual software engineering portfolio with English and Japanese content, light and dark themes, and an interactive 3D Earth. The light theme pairs a photo background with pale mint cards. The Skills section has a categorized badge list with JLPT N2 and CEFR B2, plus a separate orbiting technology display.
+A bilingual software engineering portfolio with English and Japanese content, light and dark themes, and an interactive 3D Earth. The light theme pairs a photo background with soft gray cards and muted pink borders. The Skills section has a categorized badge list with JLPT N2 and CEFR B2, plus a separate orbiting technology display.
 
 The project has two independent web runtimes. **Next.js** is the primary runtime for npm, Docker, and Vercel. **Laravel with Blade** serves a parallel copy of the public pages. Both load the shared styles, scripts, images, and localized content in [`public/`](public/).
 

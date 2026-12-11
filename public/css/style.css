@@ -149,8 +149,8 @@ html:not([data-theme="dark"]) :is(
   .contact-links-list .contact-link,
   .colorlib-footer footer
 ) {
-  --card-bg: var(--bg-secondary);
-  --card-border-color: #a6c9bf;
+  --card-bg: #e9e7e8;
+  --card-border-color: #d1b8c2;
 }
 
 html:not([data-theme="dark"]) #colorlib-aside .lang-btn,
