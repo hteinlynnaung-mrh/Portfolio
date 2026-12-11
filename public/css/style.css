@@ -132,14 +132,13 @@ figure figcaption {
 
 html:not([data-theme="dark"]) #colorlib-aside {
   --text-secondary: var(--text-primary);
-  background: var(--card-bg);
+  background: var(--bg-secondary);
 }
 
 html:not([data-theme="dark"]) .colorlib-footer footer {
-  background-image: linear-gradient(155deg, #e1f8fa, #c5eaf2);
+  --footer-bg: var(--bg-secondary);
 }
 
-html:not([data-theme="dark"]) #colorlib-aside,
 html:not([data-theme="dark"]) :is(
   .about-card,
   .contact-intro,
@@ -148,7 +147,7 @@ html:not([data-theme="dark"]) :is(
   .repo-card,
   .contact-links-list .contact-link
 ) {
-  --card-bg: #2496ed;
+  --card-bg: var(--bg-secondary);
 }
 
 html:not([data-theme="dark"]) #colorlib-aside .lang-btn,
