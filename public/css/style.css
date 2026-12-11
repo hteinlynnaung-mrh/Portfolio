@@ -15,6 +15,7 @@
   --timeline-line: #8fc4b4;
   --accent-interactive: #287762;
   --hover-bg: rgba(255, 255, 255, 0.2);
+  --card-hover-bg: #f4f1f3;
   --mobile-nav-height: 0px;
 }
 
@@ -1317,7 +1318,6 @@ footer {
 .footer-link-card:hover,
 .footer-link-card:focus-visible {
   color: var(--text-primary);
-  background: #f4f1f3;
   box-shadow: 0 6px 14px rgba(38, 104, 86, 0.12);
   transform: translateY(-2px);
 }
@@ -1393,7 +1393,7 @@ hr {
 
 .repo-card,
 .contact-links-list .contact-link {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.2s ease;
 }
 
 .repo-card:hover,
@@ -1860,6 +1860,7 @@ html[data-theme="dark"] {
   --timeline-line: #58b8ff;
   --accent-interactive: #67c8ff;
   --hover-bg: rgba(104, 200, 255, 0.16);
+  --card-hover-bg: var(--hover-bg);
   --footer-bg: var(--sidebar-bg);
   --color: #edf5ff;
   --color-smooth: #d8e8fa;
@@ -1875,7 +1876,13 @@ html[data-theme="dark"] .footer-link-card {
 html[data-theme="dark"] .footer-link-card:hover,
 html[data-theme="dark"] .footer-link-card:focus-visible {
   color: #ffffff;
-  background: rgba(104, 200, 255, 0.16);
+}
+
+html .footer-link-card:is(:hover, :focus-visible),
+.repo-card:is(:hover, :focus-within),
+.contact-links-list li:hover > .contact-link,
+.contact-links-list .contact-link:focus-visible {
+  background-color: var(--card-hover-bg);
 }
 
 html,
