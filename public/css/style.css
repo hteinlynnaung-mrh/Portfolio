@@ -140,7 +140,7 @@ html:not([data-theme="dark"]) .colorlib-footer footer {
 }
 
 html:not([data-theme="dark"]) .about-card {
-  --card-bg: #ffe8cf;
+  --card-bg: #47a248;
 }
 
 html:not([data-theme="dark"]) :is(
