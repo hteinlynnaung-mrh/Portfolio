@@ -246,8 +246,8 @@ html:not([data-theme="dark"]) .repo-card :is(.repo-description, .stats-row) {
 .lang-btn {
   background: none;
   border: none;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
   font-size: 14px;
   cursor: pointer;
   color: rgba(0, 0, 0, 0.6);
