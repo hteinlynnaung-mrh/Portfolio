@@ -73,9 +73,9 @@
         >
           <div class="text-center">
             <div class="lang-switcher no-print">
-              <button id="btn-en" class="lang-btn">EN</button>
-              <span class="lang-divider">|</span>
-              <button id="btn-jp" class="lang-btn">日本語</button>
+              <button id="btn-en" class="lang-btn" lang="en">English</button>
+              <span class="lang-divider" aria-hidden="true">|</span>
+              <button id="btn-jp" class="lang-btn" lang="ja">日本語</button>
             </div>
             <button class="theme-toggle theme-toggle-sidebar no-print" type="button" data-theme-toggle aria-label="Switch to dark mode">
               <i class="fa-solid fa-moon" aria-hidden="true"></i>

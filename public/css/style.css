@@ -232,10 +232,15 @@ html:not([data-theme="dark"]) .repo-card :is(.repo-description, .stats-row) {
 
 .lang-switcher {
   margin-bottom: 20px;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  justify-items: start;
   align-items: center;
   gap: 10px;
+}
+
+.lang-switcher .lang-btn:first-child {
+  justify-self: end;
 }
 
 .lang-btn {
@@ -253,7 +258,6 @@ html:not([data-theme="dark"]) .repo-card :is(.repo-description, .stats-row) {
 
 .lang-btn:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .lang-divider {
@@ -1873,6 +1877,7 @@ html[data-theme="dark"] .footer-link-card:focus-visible {
 }
 
 html .footer-link-card:is(:hover, :focus-visible),
+.lang-switcher .lang-btn:is(:hover, :focus-visible),
 .repo-card:is(:hover, :focus-within),
 .contact-links-list li:hover > .contact-link,
 .contact-links-list .contact-link:focus-visible {
