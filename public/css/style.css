@@ -132,22 +132,25 @@ figure figcaption {
 
 html:not([data-theme="dark"]) #colorlib-aside {
   --text-secondary: var(--text-primary);
-  background: var(--bg-secondary);
+  background: var(--card-bg);
 }
 
 html:not([data-theme="dark"]) .colorlib-footer footer {
-  --footer-bg: var(--bg-secondary);
+  --footer-bg: var(--card-bg);
 }
 
+html:not([data-theme="dark"]) #colorlib-aside,
 html:not([data-theme="dark"]) :is(
   .about-card,
   .contact-intro,
   .profile-cards .profile-card,
   .timeline-centered .timeline-label,
   .repo-card,
-  .contact-links-list .contact-link
+  .contact-links-list .contact-link,
+  .colorlib-footer footer
 ) {
   --card-bg: var(--bg-secondary);
+  --card-border-color: #a6c9bf;
 }
 
 html:not([data-theme="dark"]) #colorlib-aside .lang-btn,
