@@ -140,7 +140,7 @@ html:not([data-theme="dark"]) .colorlib-footer footer {
 }
 
 html:not([data-theme="dark"]) #colorlib-page {
-  --card-border-color: #d1b8c2;
+  --card-border-color: #3b92c1;
 }
 
 html:not([data-theme="dark"]) #colorlib-aside,
@@ -177,7 +177,7 @@ html:not([data-theme="dark"]) .repo-card :is(.repo-description, .stats-row) {
 
 #colorlib-page {
   --page-background-image: url("../images/homepage-background.webp");
-  --background-wash-opacity: 20%;
+  --background-wash-opacity: 70%;
   background-position: center top;
   width: 100%;
   overflow: hidden;
