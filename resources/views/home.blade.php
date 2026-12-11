@@ -115,7 +115,7 @@
               <div class="row animate-box" data-animate-effect="fadeInLeft">
                 <div class="about-desc">
                   <h1 data-i18n="section_about">About Me</h1>
-                  <div id="bio"></div>
+                  <div id="bio" class="about-card"></div>
                 </div>
               </div>
             </div>

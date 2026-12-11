@@ -139,8 +139,11 @@ html:not([data-theme="dark"]) .colorlib-footer footer {
   background-image: linear-gradient(155deg, #e1f8fa, #c5eaf2);
 }
 
+html:not([data-theme="dark"]) .about-card {
+  --card-bg: #ffe8cf;
+}
+
 html:not([data-theme="dark"]) :is(
-  .about-card,
   .contact-intro,
   .profile-cards .profile-card,
   .timeline-centered .timeline-label,
