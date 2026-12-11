@@ -120,15 +120,22 @@ figure figcaption {
 
 #colorlib-page,
 .generator-page {
+  --background-wash-start: 212 243 250;
+  --background-wash-end: 236 250 246;
   --background-wash-opacity: 70%;
   background:
     linear-gradient(215deg,
-      rgb(212 243 250 / var(--background-wash-opacity)),
-      rgb(236 250 246 / var(--background-wash-opacity)) 66%) fixed,
+      rgb(var(--background-wash-start) / var(--background-wash-opacity)),
+      rgb(var(--background-wash-end) / var(--background-wash-opacity)) 66%) fixed,
     var(--page-background-image, url("../images/aqua-waves.webp")) center / cover no-repeat fixed;
 }
 
-html:not([data-theme="dark"]) :is(#colorlib-aside, .colorlib-footer footer) {
+html:not([data-theme="dark"]) #colorlib-aside {
+  background-image: linear-gradient(215deg,
+    rgb(var(--background-wash-start)), rgb(var(--background-wash-end)) 66%);
+}
+
+html:not([data-theme="dark"]) .colorlib-footer footer {
   background-image: linear-gradient(155deg, #e1f8fa, #c5eaf2);
 }
 
@@ -1928,14 +1935,10 @@ html[data-theme="dark"] .theme-toggle {
   }
 }
 
-html[data-theme="dark"] #colorlib-aside {
-  background: var(--sidebar-bg);
-  color: var(--text-primary);
-}
-
 html[data-theme="dark"] #colorlib-aside,
 html[data-theme="dark"] body.offcanvas #colorlib-aside {
-  background-color: #050505;
+  background: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 html[data-theme="dark"] #colorlib-aside #colorlib-main-menu ul li a:hover,
