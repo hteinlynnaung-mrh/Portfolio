@@ -1557,7 +1557,7 @@ strong {
   font-size: 14px;
   background: var(--card-bg);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease-in-out;
+  transition: transform 0.2s ease-in-out, background-color 0.2s ease;
 }
 
 .profile-header {
@@ -1879,6 +1879,7 @@ html[data-theme="dark"] .footer-link-card:focus-visible {
 }
 
 html .footer-link-card:is(:hover, :focus-visible),
+.profile-cards .profile-card:is(:hover, :focus-within),
 .repo-card:is(:hover, :focus-within),
 .contact-links-list li:hover > .contact-link,
 .contact-links-list .contact-link:focus-visible {
