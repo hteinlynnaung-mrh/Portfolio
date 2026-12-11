@@ -131,26 +131,31 @@ figure figcaption {
 }
 
 html:not([data-theme="dark"]) #colorlib-aside {
-  background-image: linear-gradient(215deg,
-    rgb(var(--background-wash-start)), rgb(var(--background-wash-end)) 66%);
+  --text-secondary: var(--text-primary);
+  background: var(--card-bg);
 }
 
 html:not([data-theme="dark"]) .colorlib-footer footer {
   background-image: linear-gradient(155deg, #e1f8fa, #c5eaf2);
 }
 
-html:not([data-theme="dark"]) .about-card {
-  --card-bg: #2496ed;
-}
-
+html:not([data-theme="dark"]) #colorlib-aside,
 html:not([data-theme="dark"]) :is(
+  .about-card,
   .contact-intro,
   .profile-cards .profile-card,
   .timeline-centered .timeline-label,
   .repo-card,
   .contact-links-list .contact-link
 ) {
-  --card-bg: linear-gradient(135deg, #e7fafd, #d5f2f6);
+  --card-bg: #2496ed;
+}
+
+html:not([data-theme="dark"]) #colorlib-aside .lang-btn,
+html:not([data-theme="dark"]) .profile-cards :is(.profile-username, .stat-label),
+html:not([data-theme="dark"]) .timeline-label .publish-date,
+html:not([data-theme="dark"]) .repo-card :is(.repo-description, .stats-row) {
+  color: var(--text-primary);
 }
 
 .generator-page {
