@@ -274,7 +274,7 @@
                 <div class="about-desc">
                   <h1 data-i18n="section_contact">Contact</h1>
                 </div>
-                <p data-i18n="contact_para">
+                <p class="contact-intro" data-i18n="contact_para">
                    Feel free to email me at
                   <strong>hteinlynnaung.1111@gmail.com</strong> for tech
                   discussions, business opportunities, or just to say hello—I’d

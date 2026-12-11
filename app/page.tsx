@@ -42,7 +42,17 @@ export default function HomePage() {
             <PortfolioSection id="education" title={<span data-i18n="section_education">Education</span>}><div id="education" className="timeline-centered" /></PortfolioSection>
             <PortfolioSection id="repos" title={<><span data-i18n="section_repos_title">Top </span><span className="section-accent" data-i18n="section_repos_subtitle">Repositories</span></>} link="https://github.com/hteinlynnaung-mrh"><ul id="accordion" className="accordion animate-box"><li className="open"><ul id="repos" style={{ display: "block", padding: 0 }} /></li></ul></PortfolioSection>
             <PortfolioSection id="blogs" title={<><span data-i18n="section_blogs_title">Latest </span><span className="section-accent" data-i18n="section_blogs_subtitle">Blogs</span></>} link="https://freecodecamp.org"><ul id="accordion-blogs" className="accordion animate-box"><li className="open"><ul id="blogs" className="submenu" style={{ display: "flex", flexDirection: "column", gap: 20 }} /></li></ul></PortfolioSection>
-            <section className="colorlib-contact" data-section="contact" id="contact"><div className="colorlib-narrow-content aligned-content-shell"><div className="row row-bottom-padded-sm animate-box" data-animate-effect="fadeInLeft"><div className="about-desc"><h1 data-i18n="section_contact">Contact</h1></div><p data-i18n="contact_para">Feel free to email me at <strong>hteinlynnaung.1111@gmail.com</strong> for tech discussions, business opportunities, or just to say hello—I’d love to hear from you!</p></div><div id="contact-links" /></div></section>
+            <section className="colorlib-contact" data-section="contact" id="contact">
+              <div className="colorlib-narrow-content aligned-content-shell">
+                <div className="row row-bottom-padded-sm animate-box" data-animate-effect="fadeInLeft">
+                  <div className="about-desc"><h1 data-i18n="section_contact">Contact</h1></div>
+                  <p className="contact-intro" data-i18n="contact_para">
+                    Feel free to email me at <strong>hteinlynnaung.1111@gmail.com</strong> for tech discussions, business opportunities, or just to say hello—I’d love to hear from you!
+                  </p>
+                </div>
+                <div id="contact-links" />
+              </div>
+            </section>
             <section className="colorlib-footer no-print" data-section="footer"><div className="colorlib-narrow-content aligned-content-shell"><footer className="footer" id="footer" /></div></section>
           </main>
         </div>

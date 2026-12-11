@@ -120,9 +120,11 @@ figure figcaption {
 
 #colorlib-page,
 .generator-page {
-  --background-wash: rgb(236 250 246 / 70%);
+  --background-wash-opacity: 70%;
   background:
-    linear-gradient(215deg, rgb(212 243 250 / 70%), var(--background-wash) 66%) fixed,
+    linear-gradient(215deg,
+      rgb(212 243 250 / var(--background-wash-opacity)),
+      rgb(236 250 246 / var(--background-wash-opacity)) 66%) fixed,
     var(--page-background-image, url("../images/aqua-waves.webp")) center / cover no-repeat fixed;
 }
 
@@ -132,6 +134,7 @@ html:not([data-theme="dark"]) :is(#colorlib-aside, .colorlib-footer footer) {
 
 html:not([data-theme="dark"]) :is(
   .about-card,
+  .contact-intro,
   .profile-cards .profile-card,
   .timeline-centered .timeline-label,
   .repo-card,
@@ -151,6 +154,7 @@ html:not([data-theme="dark"]) :is(
 
 #colorlib-page {
   --page-background-image: url("../images/fuji-view-hotel.webp");
+  --background-wash-opacity: 50%;
   background-position: center top;
   width: 100%;
   overflow: hidden;
@@ -525,6 +529,7 @@ body.offcanvas #colorlib-main {
 }
 
 .about-card,
+.contact-intro,
 .profile-cards .profile-card,
 .timeline-centered .timeline-label,
 .repo-card,
@@ -534,7 +539,8 @@ body.offcanvas #colorlib-main {
   border-radius: 12px;
 }
 
-.about-card {
+.about-card,
+.contact-intro {
   padding: 1.5em 1.75em;
   background: var(--card-bg);
   box-shadow: 0 8px 24px rgba(35, 55, 80, 0.1);
@@ -548,7 +554,13 @@ body.offcanvas #colorlib-main {
   margin-top: 0;
 }
 
-html[data-theme="dark"] .about-card {
+.contact-intro {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="dark"] .about-card,
+html[data-theme="dark"] .contact-intro {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
 }
 
