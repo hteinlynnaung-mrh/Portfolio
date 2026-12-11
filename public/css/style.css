@@ -153,7 +153,7 @@ html:not([data-theme="dark"]) :is(
 ) {
   --card-bg: #e9e7e8;
   --card-border-color: #d1b8c2;
-  border-width: 3px;
+  border-width: 1px;
 }
 
 html:not([data-theme="dark"]) #colorlib-aside .lang-btn,
