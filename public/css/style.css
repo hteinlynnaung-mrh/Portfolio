@@ -140,7 +140,7 @@ html:not([data-theme="dark"]) .colorlib-footer footer {
 }
 
 html:not([data-theme="dark"]) .about-card {
-  --card-bg: #47a248;
+  --card-bg: #2496ed;
 }
 
 html:not([data-theme="dark"]) :is(
@@ -164,7 +164,7 @@ html:not([data-theme="dark"]) :is(
 
 #colorlib-page {
   --page-background-image: url("../images/homepage-background.webp");
-  --background-wash-opacity: 30%;
+  --background-wash-opacity: 50%;
   background-position: center top;
   width: 100%;
   overflow: hidden;
