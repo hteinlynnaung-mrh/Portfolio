@@ -1145,10 +1145,6 @@ html[data-theme="dark"] .contact-intro {
   padding: 10px !important;
 }
 
-.js .animate-box {
-  opacity: 0;
-}
-
 ul {
   list-style-type: none;
 }

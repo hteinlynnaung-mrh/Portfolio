@@ -105,8 +105,6 @@
       width: 100%;
     }
   </style>
-      <script type="module" src="{{ asset('index.js') }}"></script>
-      <script type="module" src="{{ asset('js/main.js') }}"></script>
 </head>
 
 <body class="generator-page">
@@ -210,11 +208,12 @@
       }
 
       function addNewSkill() {
-        const newSkill = document.getElementById("newSkill").value.trim();
+        const input = document.getElementById("newSkill");
+        const newSkill = input.value.trim();
         if (newSkill && !skillsList.includes(newSkill)) {
           skillsList.push(newSkill);
-          populateSkills();
-          document.getElementById("newSkill").value = "";
+          skillsSelect.add(new Option(newSkill, newSkill));
+          input.value = "";
         }
       }
 
@@ -377,7 +376,7 @@
       function copyJSON() {
         const text = document.getElementById("output").textContent;
         navigator.clipboard.writeText(text).then(() => {
-          alert("JSON copied! Add this to your portfolio website -> data.js.");
+          alert("JSON draft copied.");
         });
       }
       function prefillTimeline(entries, addEntry, prefix) {

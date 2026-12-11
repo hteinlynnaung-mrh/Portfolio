@@ -4,6 +4,13 @@ A bilingual software engineering portfolio with English and Japanese content, li
 
 The project has two independent web runtimes. **Next.js** is the primary runtime for npm, Docker, and Vercel. **Laravel with Blade** serves a parallel copy of the public pages. Both load the shared styles, scripts, images, and localized content in [`public/`](public/).
 
+## Project structure
+
+- [`app/`](app/) contains the Next.js pages and layout alongside Laravel classes in `Http/`, `Models/`, and `Providers/`. [`components/`](components/) contains the Next.js scroll behavior.
+- [`routes/web.php`](routes/web.php) and [`resources/views/`](resources/views/) define the Laravel pages. [`config/`](config/) and [`database/`](database/) hold the framework configuration and migrations.
+- [`public/`](public/) contains the shared browser assets and portfolio data. [`tests/`](tests/) contains the Laravel tests.
+- [`Dockerfile`](Dockerfile), [`compose.yaml`](compose.yaml), and [`vercel.json`](vercel.json) configure Next.js deployment.
+
 ## Run locally
 
 ### Next.js
@@ -27,7 +34,7 @@ Open [localhost:3000](http://localhost:3000). Compose builds and runs the produc
 
 ### Laravel
 
-Use PHP 8.3 or later and Composer 2. The default configuration uses SQLite for sessions, cache, and queues. Enable the PDO SQLite driver when using that configuration.
+Use PHP 8.4.1 or later and Composer 2 for the versions in `composer.lock`. Enable PDO SQLite for the default database, which stores sessions, cache entries, and jobs.
 
 From a fresh checkout, run:
 
@@ -40,7 +47,9 @@ php artisan migrate
 php artisan serve
 ```
 
-Open [localhost:8000](http://localhost:8000). The Blade pages load their assets directly from `public/`. The optional `composer run setup` command also installs JavaScript dependencies and builds Next.js.
+Open [localhost:8000](http://localhost:8000). After setup, `composer run dev` also starts the Laravel development server. The Blade pages load their assets directly from `public/`.
+
+On a fresh checkout with PHP and Node.js installed, `composer run setup` installs both sets of locked dependencies, generates a local application key, runs migrations, and builds Next.js.
 
 ## Pages
 
@@ -69,12 +78,12 @@ Pinned repositories, Medium posts via RSS2JSON, and the GitConnected page title 
 npm run build
 php artisan test
 php artisan view:cache
-php artisan route:list
+php artisan route:list --except-vendor
 docker compose config --quiet
 git diff --check
 ```
 
-The PHPUnit suite checks that the three Laravel pages respond successfully. Use the Next.js build and the browser checks in [SPEC.md](SPEC.md#71-verification) to verify the frontend.
+The PHPUnit suite checks that the three Laravel pages respond successfully. Run `php artisan route:list` to include Laravel’s framework routes. Use the Next.js build and the browser checks in [SPEC.md](SPEC.md#71-verification) to verify the frontend.
 
 - **Vercel** uses the Next.js framework preset and `npm run build` from [`vercel.json`](vercel.json).
 - **Docker** runs the built Next.js app as the non-root `node` user. See [`Dockerfile`](Dockerfile) and [`compose.yaml`](compose.yaml).

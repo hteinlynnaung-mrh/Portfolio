@@ -35,7 +35,6 @@
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
     />
 
-    <script src="{{ asset('js/modernizr-2.6.2.min.js') }}"></script>
     <script>
       (() => {
         const stored = localStorage.getItem("portfolio-theme");

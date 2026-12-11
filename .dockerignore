@@ -6,6 +6,12 @@ node_modules
 out
 coverage
 vendor
+public/.htaccess
+public/index.php
+public/build
+public/fonts-manifest.dev.json
+public/hot
+public/storage
 storage/logs/*
 storage/framework/cache/*
 storage/framework/sessions/*
@@ -14,4 +20,4 @@ Dockerfile*
 compose*.yml
 compose*.yaml
 *.log
-.DS_Store
+**/.DS_Store

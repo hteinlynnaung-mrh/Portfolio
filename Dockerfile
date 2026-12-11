@@ -3,7 +3,7 @@ FROM node:22-bookworm-slim AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN --mount=type=cache,target=/root/.npm npm ci --prefer-offline --maxsockets=4
 
 FROM node:22-bookworm-slim AS builder
 
@@ -18,6 +18,10 @@ COPY public ./public
 
 RUN npm run build
 
+FROM deps AS production-deps
+
+RUN npm prune --omit=dev --offline --no-audit
+
 FROM node:22-bookworm-slim AS runner
 
 WORKDIR /app
@@ -27,7 +31,7 @@ ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=production-deps /app/node_modules ./node_modules
 
 COPY --from=builder --chown=node:node /app/.next ./.next
 COPY --from=builder --chown=node:node /app/public ./public

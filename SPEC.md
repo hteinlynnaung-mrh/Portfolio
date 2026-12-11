@@ -9,15 +9,15 @@ The portfolio has two web runtimes. The Next.js App Router is the primary runtim
 - [`app/layout.tsx`](app/layout.tsx) defines metadata, global CSS, the shared stylesheets, Google Fonts, Font Awesome, Devicon, and the Three.js r128 script.
 - [`app/page.tsx`](app/page.tsx) renders the portfolio shell, profile cards, navigation, and theme and language controls. Browser modules populate the content placeholders.
 - [`components/ScrollSpy.tsx`](components/ScrollSpy.tsx) updates the active section and its `aria-current` state, including Contact at the bottom of the page. [`components/ScrollReveal.tsx`](components/ScrollReveal.tsx) observes elements with `.animate-box` and reveals content inserted by browser modules.
-- [`app/admin/page.tsx`](app/admin/page.tsx) contains a static dashboard prototype. [`app/json-generator/page.tsx`](app/json-generator/page.tsx) contains the React draft form.
+- [`app/admin/page.tsx`](app/admin/page.tsx) contains a static dashboard prototype and loads its Bootstrap 5.3.8 stylesheet on that page. [`app/json-generator/page.tsx`](app/json-generator/page.tsx) contains the React draft form.
 - `next build` prerenders the three pages. `next.config.ts` disables the Next.js `X-Powered-By` header.
 
 ### 1.2 Laravel and Blade
 
 - [`routes/web.php`](routes/web.php) maps requests to [`PortfolioController`](app/Http/Controllers/PortfolioController.php). The controller returns the `home`, `admin`, and `json-generator` views in [`resources/views/`](resources/views/).
-- `public/index.php` is the Laravel front controller. `api/index.php` delegates to it for PHP hosting. `public/.htaccess` rewrites Apache requests for non-file paths to the front controller.
-- Blade loads the shared portfolio assets and local jQuery and Waypoints scripts. The home and generator views load Bootstrap 3.3.5 CSS. The Blade dashboard loads Bootstrap 5.3.8 from a CDN.
-- `vite.config.js` and the files in `resources/js/` and `resources/css/` are Laravel scaffolding. The live pages load assets from `public/`, and the npm scripts build Next.js.
+- `public/index.php` is the Laravel front controller. `api/index.php` delegates to it when a PHP host routes requests through that entry point. `public/.htaccess` rewrites Apache requests for non-file paths to the front controller.
+- The Blade homepage loads the shared portfolio scripts and local jQuery and Waypoints scripts. The home and generator views load Bootstrap 3.3.5 CSS. The Blade dashboard loads Bootstrap 5.3.8 from a CDN.
+- The Blade pages load their local assets directly from `public/`. Use `composer run dev` or `php artisan serve` for Laravel and `npm run dev` for Next.js.
 
 ### 1.3 Shared browser modules
 
@@ -44,7 +44,7 @@ The portfolio application routes are public and read-only. Laravel also register
 
 ### 3.1 Page structure and navigation
 
-Both home pages contain About, Skills, LinkedIn and GitHub profiles, Work Experience, Education, Top Repositories, Latest Blogs, Contact, and footer links. The navigation associates `data-nav-section` links with `data-section` sections. Both shells use the offcanvas menu in `main.js` at smaller widths. The Next.js shell also provides section anchors, with React handling active-section tracking and scroll reveal. The shared jQuery startup installs the menu and section-link scrolling and leaves its Waypoints-based highlighting and reveal helpers dormant.
+Both home pages contain About, Skills, LinkedIn and GitHub profiles, Work Experience, Education, Top Repositories, Latest Blogs, Contact, and footer links. The navigation associates `data-nav-section` links with `data-section` sections. Both shells use the offcanvas menu in `main.js` at smaller widths. The Next.js shell also provides section anchors, with React handling active-section tracking and scroll reveal. Blade displays section content as it renders. The shared jQuery startup installs the menu and section-link scrolling.
 
 The Next.js profile cards link directly to the profiles. Blade builds its profile cards at page load and uses GitHub's public API for the GitHub avatar and counts. The footer places the four link cards directly in a responsive navigation grid inside the outer footer. Repository and Contact cards share their hover lift, transition, and shadow. The View Profile buttons use the same default fill and border color as the Contact cards. The View Profile buttons and the Repository and Contact cards use the footer link cards’ background color on hover and keyboard focus. Contact cards provide keyboard focus feedback and suppress the lift when reduced motion is requested.
 
@@ -89,11 +89,11 @@ Both generators format JSON in the browser and offer clipboard copy. Their outpu
 | --- | --- | --- |
 | `bio` | Array from nonempty textarea lines | Array from nonempty bio fields |
 | `skills` | Array of `{ name }` objects | Array of selected skill-name strings |
-| `experience`, `education` | Entries with string `details` and a `tags` array | Entries with comma-split `details`, a `tags` array, and an `icon` |
+| `experience`, `education` | Entries with a `details` string and an array of selected `tags` | Entries with a `details` array, all selected `tags`, and an `icon` |
 | `contactLinks` | `{ text, link }` | `{ label, link, icon }` |
 | `footer` | Omitted from the draft | `{ label, data }` entries from plain lines or text and URL pairs separated by a pipe |
 
-Next starts with form defaults in React state. Blade prefills a separate, hard-coded sample. Its experience exporter currently takes the first selected tag, while education exports all selected tags. Both drafts are temporary and require adding fields where the active portfolio schema expects them, such as skill icon and color.
+Both generators prefill from `getPortfolioData()` using the saved language, or English by default. Blade preserves the original detail entries when the prefilled text is unchanged and splits edited details at commas. Both drafts require adapting fields to the live schema, including skill icons and colors.
 
 ## 5. Browser integrations
 
@@ -108,7 +108,7 @@ These integrations are public browser reads and rely on endpoint availability, c
 
 ## 6. Laravel infrastructure
 
-The Laravel runtime uses its framework migrations for users, sessions, cache, and jobs. The example environment uses SQLite, database-backed sessions, cache and queues, and the log mailer. `App\Models\User` is the application model, and the default seeder creates a sample user. The portfolio content is stored in its shared browser assets.
+The Laravel runtime uses its framework migrations for users, sessions, cache, and jobs. The checked-in Composer lock requires PHP 8.4.1 or later. The example environment uses SQLite, database-backed sessions, cache and queues, and the log mailer. `App\Models\User` is the application model, and the default seeder creates a sample user. The portfolio content is stored in its shared browser assets.
 
 The admin dashboard is a display prototype. Application writes would require a data model, authentication, authorization, validation, and CSRF protection. Keep application keys and deployment credentials in the environment. The default console route provides the sample `inspire` command. The application currently defines zero scheduled tasks.
 
@@ -129,11 +129,11 @@ The PHPUnit tests cover successful responses for the three portfolio pages and i
 
 - Open the portfolio on desktop and mobile. Switch language and theme, reload, and check that the preferences persist.
 - Confirm the badges, scroll navigation, profile cards, timelines, Contact links, and footer layout. Check the Earth with normal and reduced motion, including drag, hover, and the globe hiding icons as they orbit behind it.
-- Check the repository and blog lists with data and with empty responses. Open the generator, create a draft, and test copying on localhost or HTTPS.
+- Check the repository and blog lists with data and with empty responses. On each runtime, open the generator with a saved language, confirm the prefill, add a skill, and generate a draft. Test clipboard copy on localhost or HTTPS.
 
 ### 7.2 Next.js deployment
 
-`vercel.json` selects the Next.js preset and `npm run build`. Docker uses Node 22 Bookworm Slim, installs locked dependencies with `npm ci`, builds in a separate stage, and starts Next.js as the non-root `node` user. Compose publishes port 3000 and uses the `unless-stopped` restart policy.
+`vercel.json` selects the Next.js preset and `npm run build`. Docker uses Node 22 Bookworm Slim and a cache-backed `npm ci` install. It builds Next.js in a separate stage and prunes development dependencies from the same install for the runtime image. The container starts as the non-root `node` user. Compose publishes port 3000 and uses the `unless-stopped` restart policy.
 
 ### 7.3 Laravel
 
