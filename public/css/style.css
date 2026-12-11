@@ -147,10 +147,13 @@ html:not([data-theme="dark"]) :is(
   .timeline-centered .timeline-label,
   .repo-card,
   .contact-links-list .contact-link,
+  .technology-skills-globe,
+  .footer-link-card,
   .colorlib-footer footer
 ) {
   --card-bg: #e9e7e8;
   --card-border-color: #d1b8c2;
+  border-width: 3px;
 }
 
 html:not([data-theme="dark"]) #colorlib-aside .lang-btn,
@@ -1294,10 +1297,10 @@ footer {
   gap: 1em;
   min-height: 72px;
   padding: 1em 1.15em;
-  border: 1px solid #afd8e1;
+  border: 1px solid var(--card-border-color);
   border-radius: 12px;
   color: var(--text-primary);
-  background: rgba(231, 250, 253, 0.56);
+  background: var(--card-bg);
   font-size: 1.05em;
   font-weight: 600;
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -1311,7 +1314,7 @@ footer {
 .footer-link-card:hover,
 .footer-link-card:focus-visible {
   color: var(--text-primary);
-  background: #f1fcfd;
+  background: #f4f1f3;
   box-shadow: 0 6px 14px rgba(38, 104, 86, 0.12);
   transform: translateY(-2px);
 }
@@ -1468,6 +1471,7 @@ strong {
   color: #000;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2066,10 +2070,11 @@ html[data-theme="dark"] .technology-skills-tooltip {
   border-color: rgba(115, 190, 255, 0.72);
 }
 
-html[data-theme="light"] .technology-skills-globe {
-  border: 1px solid var(--card-border-color);
-  background: radial-gradient(ellipse at center, #f1fcfd, #d5f2f6);
-  box-shadow: inset 0 0 70px rgba(44, 126, 105, 0.12);
+html:not([data-theme="dark"]) .technology-skills-globe {
+  border-style: solid;
+  border-color: var(--card-border-color);
+  background: var(--card-bg);
+  box-shadow: 0 8px 24px rgba(35, 55, 80, 0.1);
 }
 
 html[data-theme="dark"] .repo-card,
