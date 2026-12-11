@@ -1634,7 +1634,7 @@ strong {
   font-weight: 600;
   text-decoration: none !important;
   transition: all 0.3s ease;
-  border: 1px solid #000;
+  border: 1px solid var(--card-border-color);
 }
 
 .profile-url {
@@ -2015,7 +2015,6 @@ html[data-theme="dark"] .trek-card {
 }
 
 html[data-theme="dark"] .btn-view-profile {
-  border-color: #67c8ff;
   color: #eef7ff;
 }
 
