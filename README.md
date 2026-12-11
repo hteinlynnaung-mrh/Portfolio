@@ -57,7 +57,7 @@ Laravel also provides its framework health endpoint at `/up`. See [SPEC.md](SPEC
 - Edit [`public/user-data/data.js`](public/user-data/data.js) for displayed content. Update the `en` and `jp` records together.
 - Edit [`public/js/i18n.js`](public/js/i18n.js) for interface labels. The browser stores the selected language under `lang` and the theme under `portfolio-theme`.
 - Edit the category list in [`public/index.js`](public/index.js) to place a skill badge. Edit [`public/js/technology-skills-globe.js`](public/js/technology-skills-globe.js) to change the separate orbiting technology list.
-- Edit [`public/css/style.css`](public/css/style.css) for shared styling. The theme uses [`fuji-view-hotel.webp`](public/images/fuji-view-hotel.webp) for the light home page background and [`earth-blue-marble.webp`](public/images/earth-blue-marble.webp) for the Earth texture.
+- Edit [`public/css/style.css`](public/css/style.css) for shared styling. The theme uses [`mount-fuji-enhanced.webp`](public/images/mount-fuji-enhanced.webp) for the light home page background and [`earth-blue-marble.webp`](public/images/earth-blue-marble.webp) for the Earth texture.
 - Update the [Next.js home page](app/page.tsx) and [Blade home view](resources/views/home.blade.php) together when changing shared markup. Next.js renders the two profile cards directly. Blade obtains its GitHub avatar and statistics through the public GitHub Users API.
 - Treat [`public/user-data/portfolio.json`](public/user-data/portfolio.json) as a manually maintained export. Drafts from either JSON generator need to be adapted to the active `data.js` structure before use.
 

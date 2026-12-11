@@ -160,8 +160,8 @@ html:not([data-theme="dark"]) :is(
 }
 
 #colorlib-page {
-  --page-background-image: url("../images/fuji-view-hotel.webp");
-  --background-wash-opacity: 50%;
+  --page-background-image: url("../images/mount-fuji-enhanced.webp");
+  --background-wash-opacity: 60%;
   background-position: center top;
   width: 100%;
   overflow: hidden;
