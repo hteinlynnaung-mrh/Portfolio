@@ -155,7 +155,7 @@ html:not([data-theme="dark"]) :is(
   .footer-link-card,
   .colorlib-footer footer
 ) {
-  --card-bg: #eaf1ff;
+  --card-bg: #9cc9e1;
   border-width: 1px;
 }
 
