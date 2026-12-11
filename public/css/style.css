@@ -161,7 +161,7 @@ html:not([data-theme="dark"]) :is(
 
 #colorlib-page {
   --page-background-image: url("../images/homepage-background.webp");
-  --background-wash-opacity: 50%;
+  --background-wash-opacity: 30%;
   background-position: center top;
   width: 100%;
   overflow: hidden;
