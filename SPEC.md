@@ -50,7 +50,7 @@ The Next.js profile cards link directly to the profiles. Blade builds its profil
 
 ### 3.2 Theme and language
 
-- The home shells initialize `data-theme` from `portfolio-theme` or the browser's color-scheme preference. The theme module updates the icon, label, `aria-label`, and `aria-pressed` when the theme changes.
+- The home shells initialize `data-theme` from `portfolio-theme` or the browser's color-scheme preference. The theme module updates the icon, label, `aria-label`, and `aria-pressed` when the theme changes. The sidebar theme toggle matches the View Profile buttons’ background, border, and hover colors.
 - The light home page uses `public/images/homepage-background.webp` with a 70% background wash, which gives the photo 30% opacity. The sidebar, Earth panel, footer and its four link cards, and the About Me, LinkedIn, GitHub, Work Experience, Education, Top Repositories, and Contact cards share a sky-blue fill sampled from the background photo (`#9cc9e1`) and a 1px deeper blue border sampled from the photo (`#3b92c1`). The dark portfolio theme uses black backgrounds and its own border and text colors.
 - `lang` defaults to `en`. Switching to `jp` sets the document language to `ja`, translates the marked labels, and dispatches `languagechange` so the renderer and theme controls refresh. The HTML shells start with `lang="en"`. The saved content preference is read at startup, and the document language is updated when the user switches languages.
 

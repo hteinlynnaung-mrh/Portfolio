@@ -1927,6 +1927,8 @@ body {
 #colorlib-aside .theme-toggle {
   display: flex;
   margin: 0 auto 14px;
+  background-color: var(--card-bg);
+  border-color: var(--card-border-color);
 }
 
 .mobile-nav-bar .theme-toggle {
@@ -2024,7 +2026,8 @@ html[data-theme="dark"] .btn-view-profile {
 }
 
 html .btn-view-profile:is(:hover, :focus-visible),
-.profile-card:focus-visible .btn-view-profile {
+.profile-card:focus-visible .btn-view-profile,
+#colorlib-aside .theme-toggle:is(:hover, :focus-visible) {
   background-color: var(--card-hover-bg);
   color: var(--text-primary);
   transform: translateY(-2px);
