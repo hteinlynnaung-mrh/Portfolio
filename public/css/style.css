@@ -139,6 +139,10 @@ html:not([data-theme="dark"]) .colorlib-footer footer {
   --footer-bg: var(--card-bg);
 }
 
+html:not([data-theme="dark"]) #colorlib-page {
+  --card-border-color: #d1b8c2;
+}
+
 html:not([data-theme="dark"]) #colorlib-aside,
 html:not([data-theme="dark"]) :is(
   .about-card,
@@ -152,7 +156,6 @@ html:not([data-theme="dark"]) :is(
   .colorlib-footer footer
 ) {
   --card-bg: #e9e7e8;
-  --card-border-color: #d1b8c2;
   border-width: 1px;
 }
 
@@ -825,7 +828,7 @@ html[data-theme="dark"] .contact-intro {
   gap: 6px;
   margin: 0 0 16px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--card-border-color);
   font-family: system-ui, sans-serif;
   font-size: 21px;
   font-weight: 700;

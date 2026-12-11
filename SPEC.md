@@ -56,7 +56,7 @@ The Next.js profile cards link directly to the profiles. Blade builds its profil
 
 ### 3.3 Skills and Earth scene
 
-`populateSkills()` uses ordered lists of names to select records for Programming Languages, Frameworks and Libraries, Databases, Tools and Technologies, and Language. Names must match the entries in `data.js`. Language credentials use a hyphen to separate the label and level. JLPT N2 and CEFR B2 render as two-part badges.
+`populateSkills()` uses ordered lists of names to select records for Programming Languages, Frameworks and Libraries, Databases, Tools and Technologies, and Language. Names must match the entries in `data.js`. Language credentials use a hyphen to separate the label and level. JLPT N2 and CEFR B2 render as two-part badges. Skill group dividers use the same 1px border color as the portfolio cards.
 
 The Three.js module has its own list of 21 technologies. Three tilted orbits carry hexagonal skill icons and moving stars around a translucent Earth. The Earth writes to the depth buffer so icons disappear behind it, and the hover logic suppresses their tooltips while occluded. The scene supports drag rotation, mouse or touch tooltips, responsive framing, and theme updates. Reduced motion pauses automatic orbital movement, and the frame loop pauses while the document is hidden.
 
