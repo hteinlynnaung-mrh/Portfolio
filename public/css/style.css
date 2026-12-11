@@ -174,7 +174,7 @@ html:not([data-theme="dark"]) .repo-card :is(.repo-description, .stats-row) {
 
 #colorlib-page {
   --page-background-image: url("../images/homepage-background.webp");
-  --background-wash-opacity: 50%;
+  --background-wash-opacity: 20%;
   background-position: center top;
   width: 100%;
   overflow: hidden;
